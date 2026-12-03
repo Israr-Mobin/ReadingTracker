@@ -8,7 +8,7 @@
 	<!-- Reading Tracker Colors -->
 	<Color x:Key="BgLight">#F6F2EA</Color>
 	<Color x:Key="BgDark">#14181B</Color>
-	<!-- Border Fill -->
+	<!-- Surfaces - cards & tabs -->
 	<Color x:Key="SurfaceLight">#FFFFFF</Color>
 	<Color x:Key="SurfaceDark">#1F2529</Color>
 	<!-- Border -->
@@ -19,11 +19,11 @@
 	<Color x:Key="PrimaryTextDark">#ECE8E0</Color>
 	<Color x:Key="SecondaryTextLight">#5B6670</Color>
 	<Color x:Key="SecondaryTextDark">#A3ADB5</Color>
-	<!-- Tab clicked -->
-	<Color x:Key="ActiveTabBgLight">#14595A</Color>
-	<Color x:Key="ActiveTabBgDark">#4FB3AE</Color>
-	<Color x:Key="ActiveTabTextLight">#FFFFFF</Color>
-	<Color x:Key="ActiveTabTextDark">#0E1A1A</Color>
+	<!-- Primary colors for tabs, chart bars, buttons -->
+	<Color x:Key="PrimaryLight">#14595A</Color>
+	<Color x:Key="PrimaryBgDark">#4FB3AE</Color>
+	<Color x:Key="OnPrimaryLight">#FFFFFF</Color> <!-- Text colors for tabs, chart bars, buttons -->
+	<Color x:Key="OnPrimaryDark">#0E1A1A</Color>
 	<!-- Sidebar -->
 	<Color x:Key="SidebarBgLight">#14595A</Color> <!-- Windows since Android has bottom menu -->
 	<Color x:Key="SidebarBgDark">#0F3A3B</Color>
