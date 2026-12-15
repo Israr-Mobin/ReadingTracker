@@ -5,10 +5,6 @@
 			 xmlns:drawable="clr-namespace:ReadingTracker.Charts.StatisticsCharts" 
              Title="StatisticsPage">
 
-	<ContentPage.Resources>
-		<drawable:PieChartDrawable x:Key="PieChart" />
-	</ContentPage.Resources>
-
 	<ScrollView>
 		<VerticalStackLayout>
             <Label 

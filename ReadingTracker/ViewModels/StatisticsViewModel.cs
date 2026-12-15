@@ -36,7 +36,6 @@ namespace ReadingTracker.ViewModels
 			set
 			{
 				ProgressBar.Progress = value;
-			
 			}
 		}
 		// Commands
