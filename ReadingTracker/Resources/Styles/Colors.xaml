@@ -21,7 +21,7 @@
 	<Color x:Key="SecondaryTextDark">#A3ADB5</Color>
 	<!-- Primary colors for tabs, chart bars, buttons -->
 	<Color x:Key="PrimaryLight">#14595A</Color>
-	<Color x:Key="PrimaryBgDark">#4FB3AE</Color>
+	<Color x:Key="PrimaryDark">#4FB3AE</Color>
 	<Color x:Key="OnPrimaryLight">#FFFFFF</Color> <!-- Text colors for tabs, chart bars, buttons -->
 	<Color x:Key="OnPrimaryDark">#0E1A1A</Color>
 	<!-- Sidebar -->
@@ -29,7 +29,7 @@
 	<Color x:Key="SidebarBgDark">#0F3A3B</Color>
 	<Color x:Key="SidebarTextLight">#D7ECEA</Color>
 	<Color x:Key="SidebarTextDark">#D7ECEA</Color>
-	<!-- Sidebar wehn clicked -->
+	<!-- Sidebar when clicked -->
 	<Color x:Key="ActiveSidebarBgLight">#FFFFFF</Color>
 	<Color x:Key="ActiveSidebarBgDark">#1F2529</Color>
 	<Color x:Key="ActiveSidebarTextLight">#14595A</Color>
@@ -58,12 +58,11 @@
 	<Color x:Key="CompletedBgDark">#17402F</Color>
 	<Color x:Key="CompletedTextLight">#14593F</Color>
 	<Color x:Key="CompletedTextDark">#9EE0C0</Color>
-	
-	
+
+
 
 	<Color x:Key="Primary">#512BD4</Color>
-    <Color x:Key="PrimaryDark">#ac99ea</Color>
-    <Color x:Key="PrimaryDarkText">#242424</Color>
+	<Color x:Key="PrimaryDarkText">#242424</Color>
     <Color x:Key="Secondary">#DFD8F7</Color>
     <Color x:Key="SecondaryDarkText">#9880e5</Color>
     <Color x:Key="Tertiary">#2B0B98</Color>

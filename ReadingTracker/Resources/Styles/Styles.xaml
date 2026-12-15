@@ -2,8 +2,69 @@
 <ResourceDictionary 
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+	
+	<!-- Reading Tracker Styles -->
+	<!-- Page -->
+	<Style TargetType="Page" ApplyToDerivedTypes="True">
+		<Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource BgLight}, Dark={StaticResource BgDark}}" />
+	</Style>
+	<!-- Cards -->
+	<Style x:Key="Card" TargetType="Border">
+		<Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource SurfaceLight}, Dark={StaticResource SurfaceDark}}" />
+		<Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource BorderLight}, Dark={StaticResource BorderDark}}" />
+		<Setter Property="StrokeThickness" Value="1" />
+		<Setter Property="StrokeShape" Value="RoundRectangle 16" />
+		<Setter Property="Padding" Value="12" />
+	</Style>
+	<!-- Status Badges "Want" Bg & Text Styles -->
+	<Style x:Key="BadgeWant" TargetType="Border">
+		<Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource WantBgLight}, Dark={StaticResource WantBgDark}}" />
+		<Setter Property="StrokeThickness" Value="0" />
+		<Setter Property="StrokeShape" Value="RoundRectangle 10" />
+		<Setter Property="Padding" Value="10, 3" />
+		<Setter Property="HorizontalOptions" Value="Start" />
+	</Style>
+	<Style x:Key="BadgeWantText" TargetType="Label">
+		<Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource WantTextLight}, Dark={StaticResource WantTextDark}}" />
+		<Setter Property="FontSize" Value="12" />
+		<Setter Property="FontAttributes" Value="Bold" />
+	</Style>
+	<!-- Status Badges "Reading" Bg & Text Styles -->
+	<Style x:Key="BadgeReading" TargetType="Border">
+		<Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource ReadingBgLight}, Dark={StaticResource ReadingBgDark}}" />
+		<Setter Property="StrokeThickness" Value="0" />
+		<Setter Property="StrokeShape" Value="RoundRectangle 10" />
+		<Setter Property="Padding" Value="10, 3" />
+		<Setter Property="HorizontalOptions" Value="Start" />
+	</Style>
+	<Style x:Key="BadgeReadingText" TargetType="Label">
+		<Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource ReadingTextLight}, Dark={StaticResource ReadingTextDark}}" />
+		<Setter Property="FontSize" Value="12" />
+		<Setter Property="FontAttributes" Value="Bold" />
+	</Style>
+	<!-- Status Badges "Completed" Bg & Text Styles -->
+	<Style x:Key="BadgeCompleted" TargetType="Border">
+		<Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource CompletedBgLight}, Dark={StaticResource CompletedBgDark}}" />
+		<Setter Property="StrokeThickness" Value="0" />
+		<Setter Property="StrokeShape" Value="RoundRectangle 10" />
+		<Setter Property="Padding" Value="10, 3" />
+		<Setter Property="HorizontalOptions" Value="Start" />
+	</Style>
+	<Style x:Key="BadgeCompletedText" TargetType="Label">
+		<Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource CompletedTextLight}, Dark={StaticResource CompletedTextDark}}" />
+		<Setter Property="FontSize" Value="12" />
+		<Setter Property="FontAttributes" Value="Bold" />
+	</Style>
 
-    <Style TargetType="ActivityIndicator">
+
+
+
+
+
+
+
+
+	<Style TargetType="ActivityIndicator">
         <Setter Property="Color" Value="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource White}}" />
     </Style>
 
@@ -400,10 +461,7 @@
     </Style>
     -->
 
-    <Style TargetType="Page" ApplyToDerivedTypes="True">
-        <Setter Property="Padding" Value="0"/>
-        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource OffBlack}}" />
-    </Style>
+    
 
     <Style TargetType="Shell" ApplyToDerivedTypes="True">
         <Setter Property="Shell.BackgroundColor" Value="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource OffBlack}}" />
