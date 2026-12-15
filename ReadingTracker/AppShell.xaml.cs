@@ -1,10 +1,14 @@
-﻿namespace ReadingTracker
+﻿namespace ReadingTracker;
+
+public partial class AppShell : Shell
 {
-	public partial class AppShell : Shell
+	public AppShell()
 	{
-		public AppShell()
-		{
-			InitializeComponent();
-		}
+		InitializeComponent();
+
+		Routing.RegisterRoute("library", typeof(Pages.LibraryPage));
+		Routing.RegisterRoute("search", typeof(Pages.SearchPage));
+		Routing.RegisterRoute("statistics", typeof(Pages.StatisticsPage));
+		Routing.RegisterRoute("settings", typeof(Pages.SettingsPage));
 	}
 }
