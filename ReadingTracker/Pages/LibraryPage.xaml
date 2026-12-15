@@ -1,0 +1,106 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ReadingTracker.Pages.LibraryPage">
+
+	<Grid ColumnDefinitions="*,auto">
+		<!-- Main -->
+		<Grid Grid.Column="0" RowDefinitions="auto,auto,auto,*">
+			<!-- Header (My Library) -->
+			<Label Grid.Row="0" Text="My Library" />
+
+			<Grid Grid.Row="1" ColumnDefinitions="*,300">
+				<!-- Search bar -->
+				<SearchBar
+					x:Name="BookSearch"
+					Placeholder="Search my books" 
+					Grid.Column="0"/>
+				<!-- Sort -->
+				<Picker 
+					x:Name="SortSearch"
+					Grid.Column="1"
+					SelectedIndex="0"
+					Title="Sort: Date added">
+					<Picker.Items>
+						<x:String>Newest first</x:String>
+						<x:String>Oldest first</x:String>
+					</Picker.Items>
+				</Picker>
+			</Grid>
+
+			<!-- Status Badges -->
+			<HorizontalStackLayout Grid.Row="2">
+				<Border>
+					<Label Text="All" />
+				</Border>
+				<Border>
+					<Label Text="Want to Read" />
+				</Border>
+				<Border>
+					<Label Text="Currently Reading" />
+				</Border>
+				<Border>
+					<Label Text="Completed" />
+				</Border>
+			</HorizontalStackLayout>
+
+			<!-- Card (Books) -->
+			<CollectionView Grid.Row="3">
+				<!-- Source data -->
+				<CollectionView.ItemsLayout>
+					<GridItemsLayout Orientation="Vertical" Span="1" />
+				</CollectionView.ItemsLayout>
+
+				<!-- Displayed data -->
+				<CollectionView.ItemTemplate>
+					<DataTemplate>
+						<!-- Books (Example) -->
+						<Border>
+							<Grid ColumnDefinitions="100,*">
+								<Image Grid.Column="0" />
+								<VerticalStackLayout Grid.Column="1">
+									<Label Text="Book name" />
+									<Label Text="Author" />
+									<Border>
+										<Label Text="Badge" />
+									</Border>
+									<Label Text="Pages" />
+									<ProgressBar />
+								</VerticalStackLayout>
+							</Grid>
+						</Border>
+					</DataTemplate>
+				</CollectionView.ItemTemplate>
+			</CollectionView>
+		</Grid>
+
+		<!-- Books Details -->
+		<Border Grid.Column="1">
+			<ScrollView>
+				<VerticalStackLayout>
+					<Image />
+					<Label Text="Title" />
+					<Label Text="Author" />
+					<Border>
+						<Label Text="StatusBadge" />
+					</Border>
+					<Label Text="Pages" />
+					<ProgressBar />
+					<Label Text="Stars" />
+					<Border>
+						<Editor Placeholder="Write your review..." />
+					</Border>
+				</VerticalStackLayout>
+			</ScrollView>
+		</Border>
+	</Grid>
+
+	
+
+		
+
+		
+
+		
+	
+</ContentPage>

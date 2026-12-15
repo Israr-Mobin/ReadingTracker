@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ReadingTracker.Pages.StatisticsPage"
+			 xmlns:drawable="clr-namespace:ReadingTracker.Charts.StatisticsCharts" 
+             Title="StatisticsPage">
+
+	<ContentPage.Resources>
+		<drawable:PieChartDrawable x:Key="PieChart" />
+	</ContentPage.Resources>
+
+	<ScrollView>
+		<VerticalStackLayout>
+            <Label 
+                Text="Welcome to .NET MAUI!"
+                VerticalOptions="Center" 
+                HorizontalOptions="Center" />
+			
+			<!-- Pie chart -->
+			<Border>
+				<Grid ColumnDefinitions="auto,*">
+					<GraphicsView x:Name="ProgressBarView"
+								  Drawable="{Binding ProgressBar}" 
+								  WidthRequest="400" 
+								  HeightRequest="400" />
+					<VerticalStackLayout Grid.Column="1">
+						<Label Text="Year" />
+						<Label Text="PieChartCount" />
+						<Label Text="GoalReachNum" />
+					</VerticalStackLayout>
+				</Grid>
+			</Border>
+
+			<!-- Rating + Top author -->
+			<Grid ColumnDefinitions="*,*">
+				<Border Grid.Column="0">
+					<VerticalStackLayout>
+						<Label Text="Average rating" />
+						<Label Text="Rating" />
+					</VerticalStackLayout>
+				</Border>
+				<Border Grid.Column="1">
+					<VerticalStackLayout>
+						<Label Text="Top author" />
+						<Label Text="Author" />
+					</VerticalStackLayout>
+				</Border>
+			</Grid>
+			
+			<!-- Bar chart -->
+			<Border>
+				<VerticalStackLayout>
+
+					<Label Text="Books completed per month" />
+
+					<Grid x:Name="BarChartGrid"
+						  RowDefinitions="auto"
+						  ColumnDefinitions="*,*,*,*,*,*,*,*,*,*,*,*"
+						  BindableLayout.ItemsSource="{Binding BarChartItems}">
+
+						<BindableLayout.ItemTemplate>
+							<DataTemplate>
+								<Grid Grid.Column="{Binding ColumnIndex}"
+									  RowDefinitions="*,auto">
+									<BoxView Grid.Row="0" 
+											 HeightRequest="{Binding Value}" 
+											 />
+									
+									<Label Grid.Row="1" 
+										   Text="{Binding Month}" />
+								</Grid>
+							</DataTemplate>
+						</BindableLayout.ItemTemplate>
+
+					</Grid>
+					
+				</VerticalStackLayout>
+			</Border>
+			
+		</VerticalStackLayout>
+	</ScrollView>
+</ContentPage>
