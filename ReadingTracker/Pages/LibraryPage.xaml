@@ -1,7 +1,10 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="ReadingTracker.Pages.LibraryPage">
+			 xmlns:vm="clr-namespace:ReadingTracker.ViewModels"
+			 xmlns:model="clr-namespace:ReadingTracker.Models.LibraryModels"
+             x:Class="ReadingTracker.Pages.LibraryPage"
+			 x:DataType="vm:LibraryViewModel">
 
 	<Grid ColumnDefinitions="*,auto">
 		<!-- Main -->
@@ -33,19 +36,23 @@
 				<Border>
 					<Label Text="All" />
 				</Border>
-				<Border>
-					<Label Text="Want to Read" />
+				<Border Style="{StaticResource BadgeWant}">
+					<Label Text="Want to Read"
+						   Style="{StaticResource BadgeWantText}"/>
 				</Border>
-				<Border>
-					<Label Text="Currently Reading" />
+				<Border Style="{StaticResource BadgeReading}">
+					<Label Text="Currently Reading"
+						   Style="{StaticResource BadgeReadingText}"/>
 				</Border>
-				<Border>
-					<Label Text="Completed" />
+				<Border Style="{StaticResource BadgeCompleted}">
+					<Label Text="Completed"
+						   Style="{StaticResource BadgeCompletedText}"/>
 				</Border>
 			</HorizontalStackLayout>
 
 			<!-- Card (Books) -->
-			<CollectionView Grid.Row="3">
+			<CollectionView Grid.Row="3"
+							ItemsSource="{Binding Books}">
 				<!-- Source data -->
 				<CollectionView.ItemsLayout>
 					<GridItemsLayout Orientation="Vertical" Span="1" />
@@ -53,54 +60,59 @@
 
 				<!-- Displayed data -->
 				<CollectionView.ItemTemplate>
-					<DataTemplate>
+					<DataTemplate x:DataType="model:LibraryBook">
+						
 						<!-- Books (Example) -->
-						<Border>
+						<Border Style="{StaticResource Card}">
 							<Grid ColumnDefinitions="100,*">
-								<Image Grid.Column="0" />
+								<Image Grid.Column="0" 
+									   Source="{Binding CoverImageUrl}"/>
+								
 								<VerticalStackLayout Grid.Column="1">
-									<Label Text="Book name" />
-									<Label Text="Author" />
-									<Border>
-										<Label Text="Badge" />
+									<Label Text="{Binding Title}" />
+									<Label Text="{Binding AuthorAndYear}" />
+									<Border Style="{StaticResource BadgeWant}">
+										<Label Text="{Binding Status}"
+											   Style="{StaticResource BadgeWantText}"/>
 									</Border>
-									<Label Text="Pages" />
-									<ProgressBar />
+									<Label Text="{Binding PageProgress}" />
+									<ProgressBar Progress="{Binding ProgressBarProgress}"/>
+									<Label Text="{Binding RatingStars}" />
 								</VerticalStackLayout>
 							</Grid>
 						</Border>
+						
 					</DataTemplate>
 				</CollectionView.ItemTemplate>
+				
 			</CollectionView>
+			
 		</Grid>
 
 		<!-- Books Details -->
-		<Border Grid.Column="1">
+		<Border Grid.Column="1"
+				IsVisible="{Binding IsBookSelected}">
 			<ScrollView>
 				<VerticalStackLayout>
-					<Image />
-					<Label Text="Title" />
-					<Label Text="Author" />
-					<Border>
-						<Label Text="StatusBadge" />
+					
+					<Image Source="{Binding SelectedBook.CoverImageUrl}"/>
+
+					<Label Text="{Binding SelectedBook.Title}" />
+					<Label Text="{Binding SelectedBook.AuthorAndYear}" />
+					<Border Style="{StaticResource BadgeWant}">
+						<Label Text="{Binding SelectedBook.Status}"
+									   Style="{StaticResource BadgeWantText}"/>
 					</Border>
-					<Label Text="Pages" />
-					<ProgressBar />
-					<Label Text="Stars" />
+					<Label Text="{Binding SelectedBook.PageProgress}" />
+					<ProgressBar Progress="{Binding SelectedBook.ProgressBarProgress}"/>
+					<Label Text="{Binding SelectedBook.RatingStars}" />
 					<Border>
-						<Editor Placeholder="Write your review..." />
+						<Editor Text="{Binding SelectedBook.Review}" Placeholder="Write your review..." />
 					</Border>
+					
 				</VerticalStackLayout>
 			</ScrollView>
 		</Border>
+
 	</Grid>
-
-	
-
-		
-
-		
-
-		
-	
 </ContentPage>

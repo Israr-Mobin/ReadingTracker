@@ -1,9 +1,18 @@
-﻿namespace ReadingTracker.Pages;
+﻿using ReadingTracker.Services.LibraryServices;
+using ReadingTracker.ViewModels;
+
+namespace ReadingTracker.Pages;
 
 public partial class LibraryPage : ContentPage
 {
-	public LibraryPage()
+	// VARIABLES
+	// ViewModel
+	private LibraryViewModel _viewModel;
+	public LibraryPage(LibraryViewModel viewModel)
 	{
 		InitializeComponent();
+		// ViewModel Initlization + context binding
+		_viewModel = viewModel;
+		BindingContext = _viewModel;
 	}
 }
