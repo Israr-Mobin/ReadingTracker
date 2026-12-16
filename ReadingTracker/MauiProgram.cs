@@ -1,4 +1,8 @@
 ﻿using Microsoft.Extensions.Logging;
+using ReadingTracker.Pages;
+using ReadingTracker.Services.APIServices;
+using ReadingTracker.Services.LibraryServices;
+using ReadingTracker.ViewModels;
 
 namespace ReadingTracker
 {
@@ -18,6 +22,23 @@ namespace ReadingTracker
 #if DEBUG
 			builder.Logging.AddDebug();
 #endif
+			// DI (Dependency injection)
+			// Services
+			builder.Services.AddSingleton<HttpClient>(); // HttpClient just one for all
+			builder.Services.AddSingleton<OpenLibraryService>(); // Reading API library
+			builder.Services.AddSingleton<MyLibraryService>(); // MyLibrary where i have my books both search and library can interact with 
+
+			// ViewModel
+			builder.Services.AddTransient<LibraryViewModel>();
+			builder.Services.AddTransient<SearchViewModel>();
+			builder.Services.AddTransient<SettingsViewModel>();
+			builder.Services.AddTransient<StatisticsViewModel>();
+
+			// Pages
+			builder.Services.AddTransient<LibraryPage>();
+			builder.Services.AddTransient<SearchPage>();
+			builder.Services.AddTransient<SettingsPage>();
+			builder.Services.AddTransient<StatisticsPage>();
 
 			return builder.Build();
 		}
