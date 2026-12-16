@@ -6,12 +6,21 @@ public partial class StatisticsPage : ContentPage
 {
 	// VARIABLES
 	// ViewModel
-	private StatisticsViewModel ViewModel; 
-	public StatisticsPage()
+	private StatisticsViewModel _viewModel; 
+	public StatisticsPage(StatisticsViewModel viewModel)
 	{
 		InitializeComponent();
 		// Connecting MVVM
-		ViewModel = new StatisticsViewModel();
-		BindingContext = ViewModel;
+		_viewModel = viewModel;
+		BindingContext = _viewModel;
+
+		// ProgressBarChart recreation lambda
+		_viewModel.PropertyChanged += (s, e) =>
+		{
+			if (e.PropertyName == nameof(_viewModel.ProgressBarProgress))
+			{
+				ProgressBarView.Invalidate();
+			}
+		};
 	}
 }

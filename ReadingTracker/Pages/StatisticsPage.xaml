@@ -4,7 +4,7 @@
              x:Class="ReadingTracker.Pages.StatisticsPage"
 			 xmlns:drawable="clr-namespace:ReadingTracker.Charts.StatisticsCharts" 
              Title="StatisticsPage">
-
+	
 	<ScrollView>
 		<VerticalStackLayout>
             <Label 
@@ -12,13 +12,19 @@
                 VerticalOptions="Center" 
                 HorizontalOptions="Center" />
 			
-			<!-- Pie chart -->
+			<!-- ProgressBar -->
 			<Border>
-				<Grid ColumnDefinitions="auto,*">
-					<GraphicsView x:Name="ProgressBarView"
+				<Grid ColumnDefinitions="*,*">
+					<GraphicsView Grid.Column="0"
+								  x:Name="ProgressBarView"
 								  Drawable="{Binding ProgressBar}" 
-								  WidthRequest="400" 
-								  HeightRequest="400" />
+								  WidthRequest="120" 
+								  HeightRequest="120" />
+					<Label Grid.Column="0"
+						   Text="{Binding ProgressBarProgress, StringFormat='{0}%'}"
+						   HorizontalOptions="Center"
+						   VerticalOptions="Center"/>
+					
 					<VerticalStackLayout Grid.Column="1">
 						<Label Text="Year" />
 						<Label Text="PieChartCount" />
@@ -50,20 +56,25 @@
 					<Label Text="Books completed per month" />
 
 					<Grid x:Name="BarChartGrid"
-						  RowDefinitions="auto"
+						  RowDefinitions="*"
 						  ColumnDefinitions="*,*,*,*,*,*,*,*,*,*,*,*"
 						  BindableLayout.ItemsSource="{Binding BarChartItems}">
 
 						<BindableLayout.ItemTemplate>
 							<DataTemplate>
 								<Grid Grid.Column="{Binding ColumnIndex}"
-									  RowDefinitions="*,auto">
+									  RowDefinitions="*,*">
 									<BoxView Grid.Row="0" 
-											 HeightRequest="{Binding Value}" 
+											 HeightRequest="{Binding Value}"
+											 VerticalOptions="End"
+											 HorizontalOptions="Center"
+											 WidthRequest="20"
+											 CornerRadius="5, 5, 0, 0"
 											 />
 									
 									<Label Grid.Row="1" 
-										   Text="{Binding Month}" />
+										   Text="{Binding Month}" 
+										   HorizontalOptions="Center"/>
 								</Grid>
 							</DataTemplate>
 						</BindableLayout.ItemTemplate>
