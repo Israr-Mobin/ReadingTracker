@@ -3,10 +3,97 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="ReadingTracker.Pages.SearchPage"
              Title="SearchPage">
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+	<Grid ColumnDefinitions="*,auto">
+
+		<!-- Main Search -->
+		<Grid Grid.Column="0" 
+			  RowSpacing="10"
+			  RowDefinitions="auto,auto,auto,auto,auto,*">
+
+			<!-- Header -->
+			<Label Grid.Row="0" 
+				   Text="Search Open Library" />
+
+			<!-- Search box -->
+			<Entry Grid.Row="1" 
+				   Placeholder="Enter book title..." 
+				   Text="{Binding SearchText}" />
+
+			<!-- Search button -->
+			<Button Grid.Row="2" 
+					Text="Search" 
+					Command="{Binding SearchCommand}" />
+
+			<!-- Activity indicator -->
+			<ActivityIndicator Grid.Row="3" 
+							   IsRunning="{Binding IsBusy}"
+							   IsEnabled="{Binding IsBusy}" />
+
+			<!-- Error message -->
+			<Label Grid.Row="4" 
+				   Text="{Binding ErrorMessage}" />
+
+			<!-- Books being shown -->
+			<CollectionView Grid.Row="5" 
+							ItemsSource="{Binding SearchResults}"
+							SelectionMode="Single"
+							SelectedItem="{Binding SelectedBook}">
+				<CollectionView.ItemTemplate>
+					<DataTemplate>
+
+						<Border>
+							<Grid ColumnDefinitions="100,*">
+								<Image Grid.Column="0" 
+									   Source="{Binding CoverImageUrl}" />
+
+								<VerticalStackLayout Grid.Column="1">
+									<Label Text="{Binding Title}" />
+									<CollectionView ItemsSource="{Binding Authors}">
+										<CollectionView.ItemTemplate>
+											<DataTemplate>
+												<Label Text="{Binding}" />
+											</DataTemplate>
+										</CollectionView.ItemTemplate>
+									</CollectionView>
+									<Label Text="{Binding FirstPublishYear, StringFormat='Published: {0}'}" />
+									<Label Text="{Binding EditionCount, StringFormat='Editions: {0}'}" />
+								</VerticalStackLayout>
+							</Grid>
+						</Border>
+
+					</DataTemplate>
+				</CollectionView.ItemTemplate>
+			</CollectionView>
+
+		</Grid>
+
+		<!-- Book Detail panel -->
+		<Border Grid.Column="1"
+				Padding="15"
+				IsVisible="{Binding IsBookSelected}">
+			<ScrollView>
+
+				<VerticalStackLayout>
+					<Image Source="{Binding SelectedBook.CoverImageUrl}"
+						   WidthRequest="300"
+						   HeightRequest="400"/>
+					<Label Text="{Binding SelectedBook.Title}" />
+					<CollectionView ItemsSource="{Binding SelectedBook.Authors}">
+						<CollectionView.ItemTemplate>
+							<DataTemplate>
+								<Label Text="{Binding}" />
+							</DataTemplate>
+						</CollectionView.ItemTemplate>
+					</CollectionView>
+					<Label Text="{Binding SelectedBook.FirstPublishYear, StringFormat='Published: {0}'}" />
+					<Label Text="{Binding SelectedBook.EditionCount, StringFormat='Editions: {0}'}" />
+					<Button Text="Add to My Library"
+							Command="{Binding AddToLibraryCommand}" />
+					<Label Text="{Binding StatusMessage}" TextColor="Green" />
+				</VerticalStackLayout>
+
+			</ScrollView>
+		</Border>
+
+	</Grid>
 </ContentPage>
