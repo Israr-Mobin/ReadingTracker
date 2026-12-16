@@ -4,7 +4,7 @@ using System.Text;
 
 namespace ReadingTracker.Models.StatisticsModels;
 
-internal class BarChartItem
+public class BarChartItem
 {
 	// Properties
 	public string Month { get; set; } = "";
