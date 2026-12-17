@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+			 xmlns:settingcontrols="clr-namespace:ReadingTracker.Controls.SettingControls"
+             x:Class="ReadingTracker.Controls.SettingControls.SettingsRow">
+
+	<Grid ColumnDefinitions="auto,*,auto">
+		<!-- Icon -->
+		<Border Grid.Column="0">
+			<Image Source="{Binding Icon, Source={RelativeSource AncestorType={x:Type settingcontrols:SettingsRow}}}"
+				   WidthRequest="100"
+				   HeightRequest="100"/>
+		</Border>
+		
+		<!-- Title + Description -->
+		<VerticalStackLayout Grid.Column="1">
+			<Label Text="{Binding Title, Source={RelativeSource AncestorType={x:Type settingcontrols:SettingsRow}}}" />
+			<Label Text="{Binding Description, Source={RelativeSource AncestorType={x:Type settingcontrols:SettingsRow}}}" />
+		</VerticalStackLayout>
+
+		<!-- Selected value -->
+		<HorizontalStackLayout Grid.Column="2"
+                Spacing="5"
+                VerticalOptions="Center">
+			<Label Text="{Binding SelectedValue, Source={RelativeSource AncestorType={x:Type settingcontrols:SettingsRow}}}"
+					VerticalOptions="Center"
+					FontSize="13" />
+
+			<Image Source="chevron_right.png"
+					WidthRequest="16"
+					HeightRequest="16" />
+		</HorizontalStackLayout>
+	</Grid>
+
+</ContentView>
