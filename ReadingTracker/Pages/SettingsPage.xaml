@@ -2,62 +2,26 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
 			 xmlns:pages="clr-namespace:ReadingTracker.Pages"
-			 xmlns:settingcontrols="clr-namespace:ReadingTracker.Controls.SettingControls"
-			 xmlns:vm="clr-namespace:ReadingTracker.ViewModels"
+			 xmlns:controls="clr-namespace:ReadingTracker.Controls.SettingControls"
+			 xmlns:vm="clr-namespace:ReadingTracker.ViewModels.SettingsViewModels"
              x:Class="ReadingTracker.Pages.SettingsPage"
 			 x:DataType="vm:SettingsViewModel" 
              Title="SettingsPage">
-			<!-- vm is viewmodel alias -->
-	<ScrollView>
-		<VerticalStackLayout>
-			<!-- Appearance -->
-			<Label Text="Appearance"/>
-			<VerticalStackLayout>
-				<!-- App theme -->
-				<settingcontrols:SettingsRow 
-					Icon="{Binding ThemeIcon}"
-					Title="{Binding ThemeTitle}"
-					Description="{Binding ThemeDescription}"
-					SelectedValue="{Binding ThemeSelectedValue}"/>
-				<!-- Book cover size -->
-				<settingcontrols:SettingsRow 
-					Icon="{Binding BookCoverIcon}"
-					Title="{Binding BookCoverTitle}"
-					Description="{Binding BookCoverDescription}"
-					SelectedValue="{Binding BookCoverSelectedValue}"/>
-			</VerticalStackLayout>
+	<VerticalStackLayout>
 
-			<!-- Library preferences -->
-			<!-- padding - left, top, right bottom -->
-			<Label Text="Library preferences" 
-				   Padding="0, 10, 0, 0"/>
-			<VerticalStackLayout>
-				<!-- Library view -->
-				<settingcontrols:SettingsRow 
-					Icon="{Binding LibraryViewIcon}"
-					Title="{Binding LibraryViewTitle}"
-					Description="{Binding LibraryViewDescription}"
-					SelectedValue="{Binding LibraryViewSelectedValue}"/>
-				<!-- Sort order -->
-				<settingcontrols:SettingsRow 
-					Icon="{Binding SortOrderIcon}"
-					Title="{Binding SortOrderTitle}"
-					Description="{Binding SortOrderDescription}"
-					SelectedValue="{Binding SortOrderSelectedValue}"/>
-			</VerticalStackLayout>
+		<CollectionView ItemsSource="{Binding SettingRows}">
+			<CollectionView.ItemTemplate>
+				<DataTemplate x:DataType="vm:SettingsRowViewModel">
+					<controls:SettingsRow 
+						Title="{Binding Title}" 
+						Description="{Binding Description}"
+						SelectionOptions="{Binding Options}"
+						SelectedOption="{Binding SelectedOption}"/>
+				</DataTemplate>
+			</CollectionView.ItemTemplate>
+		</CollectionView>
 
-			<!-- Reading preferences -->
-			<Label Text="Reading preferences"
-				   Padding="0, 10, 0, 0"/> 
-			<VerticalStackLayout>
-				<!-- Annual Reading goal -->
-				<settingcontrols:SettingsRow 
-					Icon="{Binding AnnualReadingGoalIcon}"
-					Title="{Binding AnnualReadingGoalTitle}"
-					Description="{Binding AnnualReadingGoalDescription}"
-					SelectedValue="{Binding AnnualReadingGoalSelectedValue}"/>
-			</VerticalStackLayout>
+		<Button Text="Press" Command="{Binding p}" />
 
-		</VerticalStackLayout>
-	</ScrollView>
+	</VerticalStackLayout>
 </ContentPage>

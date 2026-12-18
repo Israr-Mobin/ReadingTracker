@@ -1,4 +1,4 @@
-using ReadingTracker.ViewModels;
+using ReadingTracker.ViewModels.SettingsViewModels;
 
 namespace ReadingTracker.Pages;
 
