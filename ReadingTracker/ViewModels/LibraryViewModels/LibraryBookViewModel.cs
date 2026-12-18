@@ -128,7 +128,6 @@ public class LibraryBookViewModel : INotifyPropertyChanged
 	// Command methods
 	private void SetRating(int stars)
 	{
-		Debug.WriteLine($"Running {stars} /////////////////////////////////////////");
 		Rating = Rating == stars ? null : stars;
 	}
 }
