@@ -7,8 +7,6 @@ using System.Text.Json.Serialization;
 
 namespace ReadingTracker.Models.LibraryModels;
 
-[JsonConverter(typeof(JsonStringEnumConverter))] // Makes it saves as the constant text e.g Reading instead 0 or 1 (index)
-public enum ReadingStatus { WantToRead, Reading, Completed }
 public class LibraryBook
 {
 	// VARIABLES
@@ -30,21 +28,14 @@ public class LibraryBook
 	public int? CoverId { get; set; }
 	[JsonIgnore] // Computer property so saving to json this property will not be saved since its no need
 	public string CoverImageUrl => CoverId.HasValue ? $"https://covers.openlibrary.org/b/id/{CoverId}-M.jpg" : "no_book_cover.jpg";
-	public ReadingStatus Status { get; set; } = ReadingStatus.WantToRead;
 	[JsonIgnore] // Computed properties are ignored when saving since they depend on other properties
-	public string StatusText
+	public string Status
 	{
 		get
 		{
-			switch(Status)
-			{
-				case ReadingStatus.Reading:
-					return "Currently Reading";
-				case ReadingStatus.Completed:
-					return "Completed";
-				default:
-					return "Want to Read";
-			}
+			if (PageCount > 0 && CurrentPage >= PageCount) return "Completed";
+			else if (CurrentPage >= 1) return "Currently Reading";
+			else return "Want to Read";
 		}
 	}
 	public int PageCount { get; set; }
