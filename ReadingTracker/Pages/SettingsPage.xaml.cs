@@ -1,9 +1,16 @@
+using ReadingTracker.ViewModels;
+
 namespace ReadingTracker.Pages;
 
 public partial class SettingsPage : ContentPage
 {
-	public SettingsPage()
+	// VARIABLES
+	// Properties + Fields
+	private SettingsViewModel _viewModel;
+	public SettingsPage(SettingsViewModel viewModel)
 	{
 		InitializeComponent();
+		_viewModel = viewModel;
+		BindingContext = _viewModel;
 	}
 }
