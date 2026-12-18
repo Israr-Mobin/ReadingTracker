@@ -1,3 +1,6 @@
+
+using ReadingTracker.Models.SettingsModels;
+
 namespace ReadingTracker.Controls.SettingControls;
 
 public partial class SettingsRow : ContentView
@@ -8,13 +11,7 @@ public partial class SettingsRow : ContentView
 	}
 
 	// Bindable properties + normal property
-	// Value Bindable property takes are - nameofProperty, typeofProperty, interfaceItBelongsTo, defaultValue
-	public static readonly BindableProperty IconProperty = BindableProperty.Create(nameof(Icon), typeof(string), typeof(SettingsRow), string.Empty);
-	public string Icon
-	{
-		get => (string)GetValue(IconProperty);
-		set => SetValue(IconProperty, value);
-	}
+	// Value Bindable property takes are - nameofProperty, typeofProperty, propertyBelongsTo, defaultValue
 	public static readonly BindableProperty TitleProperty = BindableProperty.Create(nameof(Title), typeof(string), typeof(SettingsRow), string.Empty);
 	public string Title
 	{
@@ -27,10 +24,16 @@ public partial class SettingsRow : ContentView
 		get => (string)GetValue(DescriptionProperty);
 		set => SetValue(DescriptionProperty, value);
 	}
-	public static readonly BindableProperty SelectedValueProperty = BindableProperty.Create(nameof(SelectedValue), typeof(string), typeof(SettingsRow), string.Empty);
-	public string SelectedValue
+	public static readonly BindableProperty SelectionOptionsProperty = BindableProperty.Create(nameof(SelectionOptions), typeof(List<SettingOption>), typeof(SettingsRow), null); // Should be List<string> empty one but i dont know how i think this is fine
+	public List<SettingOption>? SelectionOptions
 	{
-		get => (string)GetValue(SelectedValueProperty);
-		set => SetValue(SelectedValueProperty, value);
+		get => (List<SettingOption>?)GetValue(SelectionOptionsProperty);
+		set => SetValue(SelectionOptionsProperty, value);
+	}
+	public static readonly BindableProperty SelectedOptionProperty = BindableProperty.Create(nameof(SelectedOption), typeof(SettingOption), typeof(SettingsRow), null, defaultBindingMode:BindingMode.TwoWay); // Should be List<string> empty one but i dont know how i think this is fine
+	public SettingOption? SelectedOption
+	{
+		get => (SettingOption?)GetValue(SelectedOptionProperty);
+		set => SetValue(SelectedOptionProperty, value);
 	}
 }
