@@ -1,5 +1,6 @@
 ﻿using ReadingTracker.Models.APIModels;
 using ReadingTracker.Models.LibraryModels;
+using ReadingTracker.ViewModels.LibraryViewModels;
 using System;
 
 using System.Collections.ObjectModel;
@@ -14,7 +15,7 @@ public class MyLibraryService
 	// Properties + Fields
 	private readonly string _path = Path.Combine(FileSystem.Current.AppDataDirectory, "mylibrary.json");
 	private bool _isLoaded;
-	public ObservableCollection<LibraryBook> Books { get; } = new();
+	public ObservableCollection<LibraryBookViewModel> Books { get; } = new();
 
 	// METHODS
 	// Load from json
@@ -31,7 +32,7 @@ public class MyLibraryService
 		if (list == null) return;
 
 		foreach (LibraryBook book in list)
-			Books.Add(book);
+			AddWrapper(book);
 	}
 
 	// Adding book
@@ -39,10 +40,10 @@ public class MyLibraryService
 	{
 		await LoadAsync();
 
-		if (Books.Any(b => b.Key == book.Key))
+		if (Books.Any(vm => vm.Book.Key == book.Key))
 			return false;
 
-		Books.Add(new LibraryBook
+		LibraryBook libraryBook = new LibraryBook
 		{
 			Key = book.Key,
 			Title = book.Title,
@@ -50,16 +51,24 @@ public class MyLibraryService
 			FirstPublishYear = book.FirstPublishYear,
 			CoverId = book.CoverId,
 			PageCount = book.PagesCount ?? 0,
-			Status = ReadingStatus.WantToRead
-		});
+		};
 
+		AddWrapper(libraryBook);
 		await SaveAsync();
 		return true;
 	}
+	
+	// Wrap it in LibraryBookViewModel 
+	public void AddWrapper(LibraryBook libraryBook)
+	{
+		LibraryBookViewModel libraryBookViewModel = new LibraryBookViewModel(libraryBook);
+		Books.Add(libraryBookViewModel);
+	}
 
+	// Save to json file
 	public async Task SaveAsync()
 	{
-		string json = JsonSerializer.Serialize(Books.ToList());
+		string json = JsonSerializer.Serialize(Books.Select(lbvm => lbvm.Book).ToList());
 		await File.WriteAllTextAsync(_path, json);
 	}
 }
