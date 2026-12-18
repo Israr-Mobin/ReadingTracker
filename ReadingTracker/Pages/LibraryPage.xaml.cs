@@ -1,5 +1,5 @@
 ﻿using ReadingTracker.Services.LibraryServices;
-using ReadingTracker.ViewModels;
+using ReadingTracker.ViewModels.LibraryViewModels;
 
 namespace ReadingTracker.Pages;
 
@@ -14,5 +14,17 @@ public partial class LibraryPage : ContentPage
 		// ViewModel Initlization + context binding
 		_viewModel = viewModel;
 		BindingContext = _viewModel;
+	}
+	// METHODS
+	// Loading Books when page appears
+	protected override async void OnAppearing()
+	{
+		base.OnAppearing();
+		await _viewModel.LoadAsync();
+	}
+	protected override async void OnDisappearing()
+	{
+		base.OnDisappearing();
+		await _viewModel.SaveAsync();
 	}
 }
