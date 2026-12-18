@@ -1,78 +1,82 @@
 ﻿using ReadingTracker.Charts.StatisticsCharts;
 using ReadingTracker.Models.StatisticsModels;
-using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
-using System.Text;
 
-namespace ReadingTracker.ViewModels
+
+namespace ReadingTracker.ViewModels;
+
+
+public class StatisticsViewModel : INotifyPropertyChanged
 {
+	// VARIABLES
+	// Interface for notification
+	public event PropertyChangedEventHandler? PropertyChanged;
 
-	internal class StatisticsViewModel : INotifyPropertyChanged
+	// Properties + Fields
+	// BarChart
+	private ObservableCollection<BarChartItem> _barCharItems = new();
+	public ObservableCollection<BarChartItem> BarChartItems
 	{
-		// VARIABLES
-		// Interface for notification
-		public event PropertyChangedEventHandler? PropertyChanged;
+		get => _barCharItems;
+		set
+		{
+			_barCharItems = value;
+			OnPropertyChanged(nameof(BarChartItems));
+		}
+	}
+	// ProgressBar
+	public ProgressBarDrawable ProgressBar { get; set; } = new();
+	private float _progressBarProgress;
+	public float ProgressBarProgress
+	{
+		get => _progressBarProgress;
+		set
+		{
+			_progressBarProgress = value;
+			ProgressBar.Progress = value;
+			OnPropertyChanged(nameof(ProgressBarProgress)); // Not needed but still
+		}
+	}
+	// Commands
 
-		// Properties + Fields
+	// Constructor
+	public StatisticsViewModel()
+	{
 		// BarChart
-		private ObservableCollection<BarChartItem> _barCharItems = new();
-		public ObservableCollection<BarChartItem> BarChartItems
-		{
-			get => _barCharItems;
-			set
-			{
-				_barCharItems = value;
-				OnPropertyChanged(nameof(BarChartItems));
-			}
-		}
-		// ProgressChart
-		public ProgressBarDrawable ProgressBar;
-		public int ProgressBarProgress
-		{
-			get => ProgressBar.Progress;
-			set
-			{
-				ProgressBar.Progress = value;
-			}
-		}
-		// Commands
+		BarChartItems = GetBarChartItems();
+		// PieChart definition
+		ProgressBar = new ProgressBarDrawable();
+		ProgressBarProgress = (9f / 20f) * 100f;
+		Debug.WriteLine($"Progress is viewmodel {ProgressBarProgress}");
+		Debug.WriteLine($"Progress is viewmodel Stright {ProgressBar.Progress}");
+	}
 
-		// Constructor
-		public StatisticsViewModel()
+	// METHODS
+	// Property change notification method
+	public void OnPropertyChanged([CallerMemberName] string propertyName = "")
+	{
+		PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+	}
+	// BarChart - Create 12 bars of month + bar
+	public ObservableCollection<BarChartItem> GetBarChartItems()
+	{
+		return new ObservableCollection<BarChartItem>()
 		{
-			// BarChart
-			BarChartItems = GetBarChartItems();
-			// PieChart definition
-			ProgressBar = new ProgressBarDrawable();
-
-		}
-		// METHODS
-		// Property change notification method
-		public void OnPropertyChanged([CallerMemberName] string propertyName = "")
-		{
-			PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
-		}
-		// BarChart - Create 12 bars of month + bar
-		public ObservableCollection<BarChartItem> GetBarChartItems()
-		{
-			return new ObservableCollection<BarChartItem>()
-			{
-				new BarChartItem{Month = "J", Value = 55, ColumnIndex = 0},
-				new BarChartItem{Month = "F", Value = 55, ColumnIndex = 1},
-				new BarChartItem{Month = "M", Value = 55, ColumnIndex = 2},
-				new BarChartItem{Month = "A", Value = 55, ColumnIndex = 3},
-				new BarChartItem{Month = "M", Value = 55, ColumnIndex = 4},
-				new BarChartItem{Month = "J", Value = 55, ColumnIndex = 5},
-				new BarChartItem{Month = "J", Value = 55, ColumnIndex = 6},
-				new BarChartItem{Month = "A", Value = 55, ColumnIndex = 7},
-				new BarChartItem{Month = "S", Value = 55, ColumnIndex = 8},
-				new BarChartItem{Month = "O", Value = 55, ColumnIndex = 9},
-				new BarChartItem{Month = "N", Value = 55, ColumnIndex = 10},
-				new BarChartItem{Month = "D", Value = 55, ColumnIndex = 11},
-			};
-		}
+			new BarChartItem{Month = "J", Value = 1, ColumnIndex = 0},
+			new BarChartItem{Month = "F", Value = 2, ColumnIndex = 1},
+			new BarChartItem{Month = "M", Value = 3, ColumnIndex = 2},
+			new BarChartItem{Month = "A", Value = 4, ColumnIndex = 3},
+			new BarChartItem{Month = "M", Value = 5, ColumnIndex = 4},
+			new BarChartItem{Month = "J", Value = 11, ColumnIndex = 5},
+			new BarChartItem{Month = "J", Value = 12, ColumnIndex = 6},
+			new BarChartItem{Month = "A", Value = 13, ColumnIndex = 7},
+			new BarChartItem{Month = "S", Value = 14, ColumnIndex = 8},
+			new BarChartItem{Month = "O", Value = 15, ColumnIndex = 9},
+			new BarChartItem{Month = "N", Value = 21, ColumnIndex = 10},
+			new BarChartItem{Month = "D", Value = 22, ColumnIndex = 11},
+		};
 	}
 }
