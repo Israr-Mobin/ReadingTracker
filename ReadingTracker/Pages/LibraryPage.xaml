@@ -3,9 +3,9 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
 			 xmlns:vm="clr-namespace:ReadingTracker.ViewModels.LibraryViewModels"
              x:Class="ReadingTracker.Pages.LibraryPage"
-			 x:DataType="vm:LibraryViewModel">
+			 x:DataType="vm:LibraryViewModel"
+			 x:Name="root">
 	<Grid ColumnDefinitions="*,auto">
-
 		<!-- Main -->
 		<Grid Grid.Column="0" RowDefinitions="auto,auto,auto,*">
 			<!-- Header (My Library) -->
@@ -54,22 +54,24 @@
 							ItemsSource="{Binding Books}"
 							SelectionMode="Single"
 							SelectedItem="{Binding SelectedBook, Mode=TwoWay}">
-				<!-- Source data -->
 				<CollectionView.ItemsLayout>
-					<GridItemsLayout Orientation="Vertical" Span="1" />
+					<GridItemsLayout Orientation="Vertical"
+								     Span="{Binding BindingContext.Span, Source={x:Reference root}}"/>
 				</CollectionView.ItemsLayout>
-
 				<!-- Displayed data -->
 				<CollectionView.ItemTemplate>
 					<DataTemplate x:DataType="vm:LibraryBookViewModel">
 
 						<!-- Books (Example) -->
 						<Border Style="{StaticResource Card}">
-							<Grid ColumnDefinitions="100,*">
+							<Grid ColumnDefinitions="auto,*">
 								<Image Grid.Column="0" 
-									   Source="{Binding CoverImageUrl}"/>
-
-								<VerticalStackLayout Grid.Column="1">
+									   Source="{Binding CoverImageUrl}"
+									   WidthRequest="{Binding BindingContext.CoverWidth, Source={x:Reference root}}"
+									   HeightRequest="{Binding BindingContext.CoverHeight, Source={x:Reference root}}"/>
+								
+								<VerticalStackLayout Grid.Column="1"
+													 IsVisible="{Binding BindingContext.IsList, Source={x:Reference root}}">
 									<Label Text="{Binding Title}" />
 									<Label Text="{Binding AuthorAndYear}" />
 									<Border Style="{Binding StatusBadgeStyle}">
@@ -98,12 +100,11 @@
 				<VerticalStackLayout>
 
 					<Image Source="{Binding CoverImageUrl}"/>
-
 					<Label Text="{Binding Title}" />
 					<Label Text="{Binding AuthorAndYear}" />
 					<Border Style="{Binding StatusBadgeStyle}">
 						<Label Text="{Binding Status}"
-									   Style="{Binding StatusBadgeTextStyle}"/>
+							   Style="{Binding StatusBadgeTextStyle}"/>
 					</Border>
 					<Label Text="{Binding PageProgress}" />
 					<ProgressBar Progress="{Binding ProgressBarProgress}"/>
@@ -113,9 +114,9 @@
 						<CollectionView.ItemsLayout>
 							<LinearItemsLayout Orientation="Horizontal" />
 						</CollectionView.ItemsLayout>
-						<!-- Items -->
+						<!-- Items - stars -->
 						<CollectionView.ItemTemplate>
-							<DataTemplate x:DataType="x:Null">
+							<DataTemplate x:DataType="{x:Null}">
 								<Label Text="{Binding Value}">
 									<Label.GestureRecognizers>
 										<TapGestureRecognizer Command="{Binding Source={x:Reference details}, Path=BindingContext.SetRatingCommand}" 
@@ -135,6 +136,5 @@
 				</VerticalStackLayout>
 			</ScrollView>
 		</Border>
-
 	</Grid>
 </ContentPage>

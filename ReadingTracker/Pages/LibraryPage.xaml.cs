@@ -20,7 +20,8 @@ public partial class LibraryPage : ContentPage
 	protected override async void OnAppearing()
 	{
 		base.OnAppearing();
-		await _viewModel.LoadAsync();
+		_viewModel.RefreshSettings(); 
+		await _viewModel.LoadAsync(); // Load books
 	}
 	protected override async void OnDisappearing()
 	{
