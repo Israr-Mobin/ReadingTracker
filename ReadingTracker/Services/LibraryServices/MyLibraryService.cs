@@ -51,6 +51,7 @@ public class MyLibraryService
 			FirstPublishYear = book.FirstPublishYear,
 			CoverId = book.CoverId,
 			PageCount = book.PagesCount ?? 0,
+			DateAdded = DateTime.UtcNow
 		};
 
 		AddWrapper(libraryBook);
