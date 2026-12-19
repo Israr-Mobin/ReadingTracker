@@ -55,4 +55,16 @@ public class LibraryBook
 		}
 	}
 	public string Review { get; set; } = "";
+
+	// Date added & DateCompleted
+	public DateTime DateAdded { get; set; }
+	[JsonIgnore]
+	public DateTime? DateCompleted
+	{
+		get
+		{
+			if (Status == "Completed") return DateTime.UtcNow;
+			else return null;
+		}
+	}
 }
