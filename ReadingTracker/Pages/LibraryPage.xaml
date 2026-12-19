@@ -2,16 +2,73 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
 			 xmlns:vm="clr-namespace:ReadingTracker.ViewModels.LibraryViewModels"
+			 xmlns:settings="clr-namespace:ReadingTracker.Models.SettingsModels"
              x:Class="ReadingTracker.Pages.LibraryPage"
 			 x:DataType="vm:LibraryViewModel"
 			 x:Name="root">
+	<!-- Library layouts - 1. List, 2. Grid -->
+	<ContentPage.Resources>	
+		<!-- List -->
+		<DataTemplate x:Key="ListTemplate" 
+					  x:DataType="vm:LibraryBookViewModel">
+			<Border Style="{StaticResource Card}">
+				<Grid ColumnDefinitions="auto,*">
+					<Image Grid.Column="0" 
+								Source="{Binding CoverImageUrl}"
+								WidthRequest="{Binding BindingContext.CoverWidth, Source={x:Reference root}}"
+								HeightRequest="{Binding BindingContext.CoverHeight, Source={x:Reference root}}"/>
+					<VerticalStackLayout Grid.Column="1">
+						<Label Text="{Binding Title}" />
+						<Label Text="{Binding AuthorAndYear}" />
+						<Border Style="{Binding StatusBadgeStyle}">
+							<Label Text="{Binding Status}"
+										Style="{Binding StatusBadgeTextStyle}"/>
+						</Border>
+						<Label Text="{Binding PageProgress}" />
+						<ProgressBar Progress="{Binding ProgressBarProgress}"/>
+						<Label Text="{Binding RatingStars}" />
+					</VerticalStackLayout>
+				</Grid>
+			</Border>
+		</DataTemplate>
+
+		<!-- Grid -->
+		<DataTemplate x:Key="GridTemplate"
+					  x:DataType="vm:LibraryBookViewModel">
+			<Border Style="{StaticResource Card}">
+				<Grid RowDefinitions="auto,auto">
+					<Image Grid.Row="0"
+						   Source="{Binding CoverImageUrl}"
+						   WidthRequest="{Binding BindingContext.CoverWidth, Source={x:Reference root}}"
+						   HeightRequest="{Binding BindingContext.CoverHeight, Source={x:Reference root}}"
+						   HorizontalOptions="Center"/>
+					<VerticalStackLayout Grid.Row="1">
+						<Label Text="{Binding Title}" />
+						<Label Text="{Binding AuthorAndYear}" />
+						<Border Style="{Binding StatusBadgeStyle}">
+							<Label Text="{Binding Status}"
+								   Style="{Binding StatusBadgeTextStyle}"/>
+						</Border>
+						<Label Text="{Binding PageProgress}" />
+						<Label Text="{Binding RatingStars}" />
+					</VerticalStackLayout>
+				</Grid>
+			</Border>
+		</DataTemplate>
+	</ContentPage.Resources>
+	
+	<!-- Main library view -->
 	<Grid ColumnDefinitions="*,auto">
 		<!-- Main -->
-		<Grid Grid.Column="0" RowDefinitions="auto,auto,auto,*">
-			<!-- Header (My Library) -->
-			<Label Grid.Row="0" Text="My Library" />
-
-			<Grid Grid.Row="1" ColumnDefinitions="*,300">
+		<Grid Grid.Column="0" 
+			  RowDefinitions="auto,auto,*"
+			  BackgroundColor="Transparent">
+			<!-- Clear selected book if tap outside the books -->
+			<Grid.GestureRecognizers>
+				<TapGestureRecognizer Command="{Binding ClearSelectedBookCommand}" />
+			</Grid.GestureRecognizers>
+			<!-- Search bar & Sort picker -->
+			<Grid Grid.Row="0" ColumnDefinitions="*,300">
 				<!-- Search bar -->
 				<SearchBar
 					x:Name="BookSearch"
@@ -19,19 +76,16 @@
 					Grid.Column="0"/>
 				<!-- Sort -->
 				<Picker 
-					x:Name="SortSearch"
+					x:Name="SortPicker"
 					Grid.Column="1"
-					SelectedIndex="0"
-					Title="Sort: Date added">
-					<Picker.Items>
-						<x:String>Newest first</x:String>
-						<x:String>Oldest first</x:String>
-					</Picker.Items>
-				</Picker>
+					Title="Sort" 
+					ItemsSource="{x:Static settings:SettingOptions.Sort}"
+					x:DataType="settings:SettingOption"
+					ItemDisplayBinding="{Binding Text}"/>
 			</Grid>
 
 			<!-- Status Badges -->
-			<HorizontalStackLayout Grid.Row="2">
+			<HorizontalStackLayout Grid.Row="1">
 				<Border>
 					<Label Text="All" />
 				</Border>
@@ -49,57 +103,26 @@
 				</Border>
 			</HorizontalStackLayout>
 
-			<!-- Card (Books) -->
-			<CollectionView Grid.Row="3"
-							ItemsSource="{Binding Books}"
-							SelectionMode="Single"
-							SelectedItem="{Binding SelectedBook, Mode=TwoWay}">
-				<CollectionView.ItemsLayout>
-					<GridItemsLayout Orientation="Vertical"
-								     Span="{Binding BindingContext.Span, Source={x:Reference root}}"/>
-				</CollectionView.ItemsLayout>
-				<!-- Displayed data -->
-				<CollectionView.ItemTemplate>
-					<DataTemplate x:DataType="vm:LibraryBookViewModel">
-
-						<!-- Books (Example) -->
-						<Border Style="{StaticResource Card}">
-							<Grid ColumnDefinitions="auto,*">
-								<Image Grid.Column="0" 
-									   Source="{Binding CoverImageUrl}"
-									   WidthRequest="{Binding BindingContext.CoverWidth, Source={x:Reference root}}"
-									   HeightRequest="{Binding BindingContext.CoverHeight, Source={x:Reference root}}"/>
-								
-								<VerticalStackLayout Grid.Column="1"
-													 IsVisible="{Binding BindingContext.IsList, Source={x:Reference root}}">
-									<Label Text="{Binding Title}" />
-									<Label Text="{Binding AuthorAndYear}" />
-									<Border Style="{Binding StatusBadgeStyle}">
-										<Label Text="{Binding Status}"
-											   Style="{Binding StatusBadgeTextStyle}"/>
-									</Border>
-									<Label Text="{Binding PageProgress}" />
-									<ProgressBar Progress="{Binding ProgressBarProgress}"/>
-									<Label Text="{Binding RatingStars}" />
-								</VerticalStackLayout>
-							</Grid>
-						</Border>
-
-					</DataTemplate>
-				</CollectionView.ItemTemplate>
-			</CollectionView>
-
+			<!-- Collection items -->
+			<CollectionView Grid.Row="2"
+							x:Name="BooksCollection"
+							ItemsSource="{Binding DisplayedBooks}"
+							SelectedItem="{Binding SelectedBook, Mode=TwoWay}"
+							SelectionMode="Single"/>
 		</Grid>
 
 		<!-- Books Details -->
 		<Border Grid.Column="1"
-				IsVisible="{Binding IsBookSelected}">
+				IsVisible="{Binding IsBookSelected}"
+				WidthRequest="300">
 			<ScrollView x:Name="details"
 						BindingContext="{Binding SelectedBook}"
 						x:DataType="vm:LibraryBookViewModel">
 				<VerticalStackLayout>
 
-					<Image Source="{Binding CoverImageUrl}"/>
+					<Image Source="{Binding CoverImageUrl}"
+						   WidthRequest="300"
+						   HeightRequest="450"/>
 					<Label Text="{Binding Title}" />
 					<Label Text="{Binding AuthorAndYear}" />
 					<Border Style="{Binding StatusBadgeStyle}">
@@ -131,10 +154,11 @@
 						<Editor Text="{Binding Review}" 
 								Placeholder="Write your review..." />
 					</Border>
-					<Entry Text="{Binding CurrentPage}" />
+					<Entry Text="{Binding CurrentPage}" /> <!-- Temprory checking page change -->
 
 				</VerticalStackLayout>
 			</ScrollView>
 		</Border>
+		
 	</Grid>
 </ContentPage>
