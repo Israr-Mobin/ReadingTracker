@@ -17,6 +17,7 @@ public class LibraryBookViewModel : INotifyPropertyChanged
 	// Properties that need to be set through the front when user changes something
 	// Readonly, see throughs
 	public string Title => _book.Title;
+	public string Author => _book.Authors[0]; // We need first element ill need it for AuthorAZ 
 	public string AuthorAndYear => _book.AuthorAndYear;
 	public string CoverImageUrl => _book.CoverImageUrl;
 	public int PageCount => _book.PageCount;
@@ -102,6 +103,9 @@ public class LibraryBookViewModel : INotifyPropertyChanged
 			OnPropertyChanged(nameof(Review));
 		}
 	}
+	// DateAdded & DateCompleted mainly used in SordOrder
+	public DateTime DateAdded => _book.DateAdded;
+	public DateTime? DateCompleted => _book.DateCompleted;
 	// Command
 	// Rating stars command when someone rates taps on star this command runs to set Rating property
 	public Command SetRatingCommand { get; }
