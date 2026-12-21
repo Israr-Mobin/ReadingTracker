@@ -6,132 +6,94 @@
              x:Class="ReadingTracker.Pages.LibraryPage"
 			 x:DataType="vm:LibraryViewModel"
 			 x:Name="root">
-	<!-- Library layouts - 1. List, 2. Grid -->
-	<ContentPage.Resources>	
-		<!-- List -->
-		<DataTemplate x:Key="ListTemplate" 
-					  x:DataType="vm:LibraryBookViewModel">
-			<Border Style="{StaticResource Card}">
-				<Grid ColumnDefinitions="auto,*">
-					<Image Grid.Column="0" 
-								Source="{Binding CoverImageUrl}"
-								WidthRequest="{Binding BindingContext.CoverWidth, Source={x:Reference root}}"
-								HeightRequest="{Binding BindingContext.CoverHeight, Source={x:Reference root}}"/>
-					<VerticalStackLayout Grid.Column="1">
-						<Label Text="{Binding Title}" />
-						<Label Text="{Binding AuthorAndYear}" />
-						<Border Style="{Binding StatusBadgeStyle}">
-							<Label Text="{Binding Status}"
-										Style="{Binding StatusBadgeTextStyle}"/>
-						</Border>
-						<Label Text="{Binding PageProgress}" />
-						<ProgressBar Progress="{Binding ProgressBarProgress}"/>
-						<Label Text="{Binding RatingStars}" />
-					</VerticalStackLayout>
-				</Grid>
-			</Border>
-		</DataTemplate>
-
-		<!-- Grid -->
-		<DataTemplate x:Key="GridTemplate"
-					  x:DataType="vm:LibraryBookViewModel">
-			<Border Style="{StaticResource Card}">
-				<Grid RowDefinitions="auto,auto">
-					<Image Grid.Row="0"
-						   Source="{Binding CoverImageUrl}"
-						   WidthRequest="{Binding BindingContext.CoverWidth, Source={x:Reference root}}"
-						   HeightRequest="{Binding BindingContext.CoverHeight, Source={x:Reference root}}"
-						   HorizontalOptions="Center"/>
-					<VerticalStackLayout Grid.Row="1">
-						<Label Text="{Binding Title}" />
-						<Label Text="{Binding AuthorAndYear}" />
-						<Border Style="{Binding StatusBadgeStyle}">
-							<Label Text="{Binding Status}"
-								   Style="{Binding StatusBadgeTextStyle}"/>
-						</Border>
-						<Label Text="{Binding PageProgress}" />
-						<Label Text="{Binding RatingStars}" />
-					</VerticalStackLayout>
-				</Grid>
-			</Border>
-		</DataTemplate>
-	</ContentPage.Resources>
-	
 	<!-- Main library view -->
-	<Grid ColumnDefinitions="*,auto">
+	<Grid ColumnDefinitions="*,auto" ColumnSpacing="12" RowSpacing="12">
 		<!-- Main -->
-		<Grid Grid.Column="0" 
-			  RowDefinitions="auto,auto,*"
-			  BackgroundColor="Transparent">
+		<Grid Grid.Column="0" RowDefinitions="auto,auto,*" RowSpacing="8">
 			<!-- Clear selected book if tap outside the books -->
 			<Grid.GestureRecognizers>
 				<TapGestureRecognizer Command="{Binding ClearSelectedBookCommand}" />
 			</Grid.GestureRecognizers>
+			
 			<!-- Search bar & Sort picker -->
-			<Grid Grid.Row="0" ColumnDefinitions="*,300">
+			<Grid Grid.Row="0" ColumnDefinitions="*,300" ColumnSpacing="4">
 				<!-- Search bar -->
-				<SearchBar
-					x:Name="BookSearch"
-					Placeholder="Search my books" 
-					Grid.Column="0"/>
+				<Border Grid.Column="0" Style="{StaticResource InputBox}">
+					<Grid ColumnDefinitions="auto,*" ColumnSpacing="8">
+						<Image Grid.Column="0" Source="searchIcon.png" Aspect="AspectFit"
+							   WidthRequest="20" HeightRequest="20" />
+						<Entry Grid.Column="1" Text="{Binding SearchText}"
+							   Placeholder="Search my books" />
+					</Grid>
+				</Border>
 				<!-- Sort -->
-				<Picker 
-					x:Name="SortPicker"
-					Grid.Column="1"
-					Title="Sort" 
-					ItemsSource="{x:Static settings:SettingOptions.Sort}"
-					x:DataType="settings:SettingOption"
-					ItemDisplayBinding="{Binding Text}"/>
+				<Border Grid.Column="1" Style="{StaticResource InputBox}">
+					<Picker x:Name="SortPicker" ItemsSource="{x:Static settings:SettingOptions.Sort}"
+							ItemDisplayBinding="{Binding Text}" x:DataType="settings:SettingOption"/>
+				</Border>
 			</Grid>
 
 			<!-- Status Badges -->
-			<HorizontalStackLayout Grid.Row="1">
-				<Border>
-					<Label Text="All" />
+			<HorizontalStackLayout Grid.Row="1" Spacing="4">
+				<Border Style="{StaticResource Chip}">
+					<Label Text="All" Style="{StaticResource ChipText}">
+						<Label.GestureRecognizers>
+							<TapGestureRecognizer Command="{Binding StatusFilterCommand}" 
+												  CommandParameter="All" />
+						</Label.GestureRecognizers>
+					</Label>
+				</Border> 
+				<Border Style="{StaticResource Chip}">
+					<Label Text="Want to Read" Style="{StaticResource ChipText}">
+						<Label.GestureRecognizers>
+							<TapGestureRecognizer Command="{Binding StatusFilterCommand}"
+												  CommandParameter="Want to Read" />
+						</Label.GestureRecognizers>
+					</Label>
 				</Border>
-				<Border Style="{StaticResource BadgeWant}">
-					<Label Text="Want to Read"
-						   Style="{StaticResource BadgeWantText}"/>
+				<Border Style="{StaticResource Chip}">
+					<Label Text="Currently Reading" Style="{StaticResource ChipText}">
+						<Label.GestureRecognizers>
+							<TapGestureRecognizer Command="{Binding StatusFilterCommand}"
+												  CommandParameter="Currently Reading" />
+						</Label.GestureRecognizers>
+					</Label>
 				</Border>
-				<Border Style="{StaticResource BadgeReading}">
-					<Label Text="Currently Reading"
-						   Style="{StaticResource BadgeReadingText}"/>
-				</Border>
-				<Border Style="{StaticResource BadgeCompleted}">
-					<Label Text="Completed"
-						   Style="{StaticResource BadgeCompletedText}"/>
+				<Border Style="{StaticResource Chip}">
+					<Label Text="Completed" Style="{StaticResource ChipText}">
+						<Label.GestureRecognizers>
+							<TapGestureRecognizer Command="{Binding StatusFilterCommand}"
+												  CommandParameter="Completed" />
+						</Label.GestureRecognizers>
+					</Label>
 				</Border>
 			</HorizontalStackLayout>
 
-			<!-- Collection items -->
-			<CollectionView Grid.Row="2"
-							x:Name="BooksCollection"
+			<!-- Collection items - Books -->
+			<CollectionView Grid.Row="2" x:Name="BooksCollection"
 							ItemsSource="{Binding DisplayedBooks}"
 							SelectedItem="{Binding SelectedBook, Mode=TwoWay}"
 							SelectionMode="Single"/>
 		</Grid>
 
-		<!-- Books Details -->
-		<Border Grid.Column="1"
-				IsVisible="{Binding IsBookSelected}"
-				WidthRequest="300">
-			<ScrollView x:Name="details"
-						BindingContext="{Binding SelectedBook}"
-						x:DataType="vm:LibraryBookViewModel">
-				<VerticalStackLayout>
-
-					<Image Source="{Binding CoverImageUrl}"
-						   WidthRequest="300"
-						   HeightRequest="450"/>
-					<Label Text="{Binding Title}" />
-					<Label Text="{Binding AuthorAndYear}" />
-					<Border Style="{Binding StatusBadgeStyle}">
-						<Label Text="{Binding Status}"
-							   Style="{Binding StatusBadgeTextStyle}"/>
+		<!-- Details dragout (sidebar) -->
+		<Border Grid.Column="1" WidthRequest="300" StrokeShape="Rectangle"
+				IsVisible="{Binding IsBookSelected}" Style="{StaticResource Card}">
+			<ScrollView x:Name="Details" BindingContext="{Binding SelectedBook}" x:DataType="vm:LibraryBookViewModel">
+				<VerticalStackLayout Spacing="8">
+					<!-- Cover -->
+					<Border Style="{StaticResource CoverFrame}">
+						<Image Source="{Binding CoverImageUrl}" WidthRequest="200" HeightRequest="300"/>
 					</Border>
-					<Label Text="{Binding PageProgress}" />
+					<!-- Content -->
+					<Label Text="{Binding Title}" Style="{StaticResource CardTitle}" />
+					<Label Text="{Binding AuthorAndYear}" Style="{StaticResource SecondaryText}"/>
+					<Border Style="{Binding StatusBadgeStyle}">
+						<Label Text="{Binding Status}" Style="{Binding StatusBadgeTextStyle}"/>
+					</Border>
+					<Label Text="{Binding PageProgress}" Style="{StaticResource SecondaryText}"/>
 					<ProgressBar Progress="{Binding ProgressBarProgress}"/>
-
+					<!-- Tappable stars - Rating -->
 					<CollectionView ItemsSource="{Binding RatingStarsTappable}">
 						<!-- Item layout -->
 						<CollectionView.ItemsLayout>
@@ -140,25 +102,24 @@
 						<!-- Items - stars -->
 						<CollectionView.ItemTemplate>
 							<DataTemplate x:DataType="{x:Null}">
-								<Label Text="{Binding Value}">
+								<Label Text="{Binding Value}" Style="{StaticResource StarText}">
 									<Label.GestureRecognizers>
-										<TapGestureRecognizer Command="{Binding Source={x:Reference details}, Path=BindingContext.SetRatingCommand}" 
-															  CommandParameter="{Binding Key}" />
+										<TapGestureRecognizer CommandParameter="{Binding Key}" 
+										Command="{Binding Source={x:Reference Details}, Path=BindingContext.SetRatingCommand}" />
 									</Label.GestureRecognizers>
 								</Label>
 							</DataTemplate>
 						</CollectionView.ItemTemplate>
 					</CollectionView>
-
-					<Border>
-						<Editor Text="{Binding Review}" 
-								Placeholder="Write your review..." />
+					<Border MaximumHeightRequest="100" HeightRequest="100"
+							Style="{StaticResource InputBox}">
+						<Editor Text="{Binding Review}"
+								Placeholder="Write your review..." 
+								MaxLength="100"
+								MaximumHeightRequest="100"/>
 					</Border>
-					<Entry Text="{Binding CurrentPage}" /> <!-- Temprory checking page change -->
-
 				</VerticalStackLayout>
 			</ScrollView>
 		</Border>
-		
 	</Grid>
 </ContentPage>

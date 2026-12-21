@@ -8,7 +8,6 @@ public partial class LibraryPage : ContentPage
 {
 	// VARIABLES
 	// Properties + Fields
-	private bool? _lastIsGrid; // Temprory
 	// ViewModel
 	private LibraryViewModel _viewModel;
 	public LibraryPage(LibraryViewModel viewModel)
@@ -30,12 +29,9 @@ public partial class LibraryPage : ContentPage
 	{
 		base.OnAppearing();
 		_viewModel.RefreshSettings();
-		if (_lastIsGrid != _viewModel.IsGrid)
-		{
-			_lastIsGrid = _viewModel.IsGrid;
-			BooksCollection.ItemTemplate = (DataTemplate)Resources[_viewModel.BooksCurrentTemplateString];
-			BooksCollection.ItemsLayout = _viewModel.BooksCurrentLayout;
-		}
+		// Layout change through settings heppens or not we call to update regardless
+		BooksCollection.ItemTemplate = (DataTemplate)Application.Current?.Resources[_viewModel.BooksCurrentTemplateString];
+		BooksCollection.ItemsLayout = _viewModel.BooksCurrentLayout;
 		// Initial picker value 
 		SortPicker.SelectedItem = SettingOptions.Sort.FirstOrDefault(option => Equals(option.Value, _viewModel.CurrentSort)); 
 		await _viewModel.LoadAsync(); // Load books
