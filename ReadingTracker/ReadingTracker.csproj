@@ -68,7 +68,6 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <Folder Include="Models\SettingsModels\" />
 	  <Folder Include="Models\SearchModels\" />
 	  <Folder Include="Resources\AppIcon\" />
 	  <Folder Include="Resources\Splash\" />
@@ -80,6 +79,12 @@
 	  </Compile>
 	  <Compile Update="Pages\SettingsPage.xaml.cs">
 	    <DependentUpon>SettingsPage.xaml</DependentUpon>
+	  </Compile>
+	  <Compile Update="Resources\Templates\LibraryBooksTemplate.xaml.cs">
+	    <DependentUpon>LibraryBooksTemplate.xaml</DependentUpon>
+	  </Compile>
+	  <Compile Update="Resources\Templates\SearchBooksTemplate.xaml.cs">
+	    <DependentUpon>SearchBooksTemplate.xaml</DependentUpon>
 	  </Compile>
 	</ItemGroup>
 
@@ -94,6 +99,15 @@
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="Pages\StatisticsPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Resources\Templates\LibraryBooksTemplate.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Resources\Templates\PageNavigationTemplate.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Resources\Templates\SearchBooksTemplate.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	</ItemGroup>
