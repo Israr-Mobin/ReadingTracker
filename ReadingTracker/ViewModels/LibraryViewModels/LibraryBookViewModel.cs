@@ -17,7 +17,7 @@ public class LibraryBookViewModel : INotifyPropertyChanged
 	// Properties that need to be set through the front when user changes something
 	// Readonly, see throughs
 	public string Title => _book.Title;
-	public string Author => _book.Authors[0]; // We need first element ill need it for AuthorAZ 
+	public List<string> Authors => _book.Authors; // We need first element ill need it for AuthorAZ 
 	public string AuthorAndYear => _book.AuthorAndYear;
 	public string CoverImageUrl => _book.CoverImageUrl;
 	public int PageCount => _book.PageCount;
