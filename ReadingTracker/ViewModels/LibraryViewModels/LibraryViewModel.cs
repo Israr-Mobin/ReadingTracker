@@ -5,6 +5,7 @@ using ReadingTracker.Services.SettingService;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
+using System.Diagnostics;
 
 namespace ReadingTracker.ViewModels.LibraryViewModels;
 
@@ -15,13 +16,13 @@ public class LibraryViewModel : INotifyPropertyChanged
 	public event PropertyChangedEventHandler? PropertyChanged;
 	// Properties + Fields
 	// Services, books saving and setting saving they are singleton so single instance is shared across app
-	private MyLibraryService _myLibraryService;
-	private AppSettingsService _appSettingsService;
+	private readonly MyLibraryService _myLibraryService;
+	private readonly AppSettingsService _appSettingsService;
 	// Main Books that is stored and wriiten to json
 	public ObservableCollection<LibraryBookViewModel> Books => _myLibraryService.Books;
 	// Displayed selection
-	private List<LibraryBookViewModel> _displayedBooks = new();
-	public List<LibraryBookViewModel> DisplayedBooks
+	private ObservableCollection<LibraryBookViewModel> _displayedBooks = [];
+	public ObservableCollection<LibraryBookViewModel> DisplayedBooks
 	{
 		get => _displayedBooks;
 		private set
@@ -39,7 +40,7 @@ public class LibraryViewModel : INotifyPropertyChanged
 		set
 		{
 			_selectedBook = value;
-			if (value != null) _lastSelectedBookTime = DateTime.UtcNow; // if we have selected a valid book 	
+			if (value != null) _lastSelectedBookTime = DateTime.UtcNow; // if we have not selected a valid book 	
 			OnPropertyChanged(nameof(SelectedBook));
 			OnPropertyChanged(nameof(IsBookSelected));
 		}
@@ -51,21 +52,18 @@ public class LibraryViewModel : INotifyPropertyChanged
 	{
 		get
 		{
-			switch (_appSettingsService.CoverSize)
+			return _appSettingsService.CoverSize switch
 			{
-				case CoverSize.Small:
-					return 80;
-				case CoverSize.Large:
-					return 150;
-				default:
-					return 110; // Medium
-			}
+				CoverSize.Small => 80,
+				CoverSize.Large => 160,
+				_ => 120,// Medium
+			};
 		}
 	}
 	public double CoverHeight => CoverWidth * 1.5;
-	// Library layout - settings
+	// Library layout - computed properties
 	public bool IsGrid => _appSettingsService.Layout == LibraryLayout.Grid;
-	public ItemsLayout BooksCurrentLayout => IsGrid ? new GridItemsLayout(2, ItemsLayoutOrientation.Vertical) : new LinearItemsLayout(ItemsLayoutOrientation.Vertical);
+	public ItemsLayout BooksCurrentLayout => IsGrid ? new GridItemsLayout(4, ItemsLayoutOrientation.Vertical) : new LinearItemsLayout(ItemsLayoutOrientation.Vertical);
 	public string BooksCurrentTemplateString => IsGrid ? "GridTemplate" : "ListTemplate";
 	// Sort order
 	private SortOrder _currentSort;
@@ -76,25 +74,62 @@ public class LibraryViewModel : INotifyPropertyChanged
 		{
 			_currentSort = value;
 			OnPropertyChanged(nameof(CurrentSort));
-			ApplySortToView();
+			ApplyView();
 		}
 	}
+	// Search for library page
+	private string _searchText = string.Empty;
+	public string SearchText
+	{
+		get => _searchText;
+		set
+		{
+			_searchText = value;
+			OnPropertyChanged(nameof(SearchText));
+			ApplyView();
+		}
+	}
+	// Currently selected status
+	private string _selectedStatus = "All"; // Default
+	public string SelectedStatus
+	{
+		get => _selectedStatus;
+		set
+		{
+			_selectedStatus = value;
+			OnPropertyChanged(nameof(SelectedStatus));
+			ApplyView();
+		}
+	}
+
 	// Commands 
 	// Clearing selected book when someone tap other than the book card which will collapse the detail book view
 	public Command ClearSelectedBookCommand { get; }
+	// Status command
+	public Command StatusFilterCommand { get; }
 	// Constructor
 	public LibraryViewModel(MyLibraryService myLibraryService, AppSettingsService appSettingsService)
 	{
+		// Services
 		_myLibraryService = myLibraryService;
 		_appSettingsService = appSettingsService;
+
+		// Clear selection doesnt work if we have press on book the 250 milliseconds make sure we dont close a clikced book
 		ClearSelectedBookCommand = new Command(() =>
 		{
 			if ((DateTime.UtcNow - _lastSelectedBookTime).TotalMilliseconds < 250) return;
 			SelectedBook = null;
 		});
+
+		// Current sort
 		CurrentSort = _appSettingsService.Sort; // Initial choice from settings preferences
-		// Call ApplySortToView when the Books List changes
-		Books.CollectionChanged += (s, e) => ApplySortToView();
+												// Call ApplySortToView when the Books List changes
+		
+		// When we change the collection we should call the sorts + search + status check
+		Books.CollectionChanged += (s, e) => ApplyView();
+
+		// Clicking on status tag run this 
+		StatusFilterCommand = new Command<string>((status) => SelectedStatus = status);
 	}
 	// METHODS
 	// Notify change method
@@ -106,7 +141,7 @@ public class LibraryViewModel : INotifyPropertyChanged
 	public async Task LoadAsync()
 	{
 		await _myLibraryService.LoadAsync();
-		ApplySortToView();
+		ApplyView();
 	}
 	public Task SaveAsync() => _myLibraryService.SaveAsync();
 	// Loading settings preferences
@@ -116,33 +151,48 @@ public class LibraryViewModel : INotifyPropertyChanged
 		OnPropertyChanged(nameof(CoverWidth));
 		OnPropertyChanged(nameof(CoverHeight));
 	}
-	// Sort applying to the displayed books
-	public void ApplySortToView()
+	// Apply view - library search, status labels, sort all of it is done with this 
+	public void ApplyView()
 	{
-		IEnumerable<LibraryBookViewModel> query = Books; // query which is Books to sort Enumerable through research it is like parent of List and others 
-		var cmp = StringComparer.CurrentCultureIgnoreCase; // Its a comparer, taking culture into account, its language aware and doesnt care a or A
+		var cmp = StringComparer.CurrentCultureIgnoreCase;
+		string text = SearchText.Trim();
+		bool searching = SearchText.Length > 0;
 
-		switch (CurrentSort)
+		// Make a copy of Books 
+		IEnumerable<LibraryBookViewModel> query = Books;
+
+		// Select the ones that match the selected status tag
+		if (SelectedStatus != "All")
+			query = query.Where(book => book.Status == SelectedStatus);
+
+		// Get Search score if user is searching
+		if (searching)
+			query = query.Where(book => GetSearchScore(book, text) > 0);
+
+		// sort according to the selected sort option
+		query = CurrentSort switch // new type of compact switch
 		{
-			case (SortOrder.TitleAZ):
-				query = query.OrderBy(book => book.Title, cmp);
-				break;
-			case (SortOrder.AuthorAZ):
-				query.OrderBy(book => book.Author, cmp);
-				break;
-			case (SortOrder.RecentlyAdded):
-				query = query.OrderByDescending(book => book.DateAdded);
-				break;
-			case (SortOrder.RecentlyCompleted):
-				query = query.OrderByDescending(book => book.DateCompleted);
-				break;
-			case (SortOrder.HighestRated):
-				query = query.OrderByDescending(book => book.Rating);
-				break;
-			default:
-				break;
-		}
+			SortOrder.TitleAZ => query.OrderBy(book => book.Title, cmp),
+			SortOrder.AuthorAZ => query.OrderBy(book => book.Authors.FirstOrDefault(), cmp),
+			SortOrder.RecentlyCompleted => query.OrderByDescending(book => book.DateCompleted),
+			SortOrder.HighestRated => query.OrderByDescending(book => book.Rating),
+			_ => query.OrderByDescending(book => book.DateAdded) // Default 
+		};
 
-		DisplayedBooks = query.ToList();
+		// Order them according to the search score that we can get it
+		if (searching)
+			query = query.OrderBy(book => GetSearchScore(book, text));
+
+		// Asign it Displayed Books
+		DisplayedBooks = new ObservableCollection<LibraryBookViewModel>(query);
+	}
+	private static int GetSearchScore(LibraryBookViewModel book, string searchText)
+	{
+		var cmp = StringComparison.CurrentCultureIgnoreCase;
+		if (book.Title.StartsWith(searchText, cmp)) return 1;
+		else if (book.Authors.Any(author => author.StartsWith(searchText, cmp))) return 2;
+		else if (book.Title.Contains(searchText)) return 3;
+		else if (book.Authors.Any(author => author.Contains(searchText))) return 4;
+		else return 0;
 	}
 }
