@@ -30,17 +30,17 @@
 	<Color x:Key="SidebarTextLight">#D7ECEA</Color>
 	<Color x:Key="SidebarTextDark">#D7ECEA</Color>
 	<!-- Sidebar when clicked -->
-	<Color x:Key="ActiveSidebarBgLight">#FFFFFF</Color>
-	<Color x:Key="ActiveSidebarBgDark">#1F2529</Color>
-	<Color x:Key="ActiveSidebarTextLight">#14595A</Color>
-	<Color x:Key="ActiveSidebarTextDark">#4FB3AE</Color>
+	<Color x:Key="ActiveSidebarItemBgLight">#FFFFFF</Color>
+	<Color x:Key="ActiveSidebarItemBgDark">#1F2529</Color>
+	<Color x:Key="ActiveSidebarItemTextLight">#14595A</Color>
+	<Color x:Key="ActiveSidebarItemTextDark">#4FB3AE</Color>
 	<!-- Rating stars -->
 	<Color x:Key="StarsLight">#9A6700</Color>
 	<Color x:Key="StarsDark">#E8B84A</Color>
 	<!-- Progress bar -->
-	<Color x:Key="ProgressbarFillLight">#1D6FB8</Color>
+	<Color x:Key="ProgressbarFillLight">#1D6FB8</Color> <!-- Fill is the bar that is moving -->
 	<Color x:Key="ProgressbarFillDark">#5AA9F0</Color>
-	<Color x:Key="ProgressbarTrackLight">#E7DFD0</Color>
+	<Color x:Key="ProgressbarTrackLight">#E7DFD0</Color> <!-- Track is the road that its traveling the background -->
 	<Color x:Key="ProgressbarTrackDark">#2E363B</Color>
 	<!-- Status badges colors gonna put them as styles in Styles.xaml -->
 	<!-- Want To Read label -->
