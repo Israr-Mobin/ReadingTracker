@@ -1,99 +1,60 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="ReadingTracker.Pages.SearchPage"
+			 xmlns:vm="clr-namespace:ReadingTracker.ViewModels"
+			 xmlns:models="clr-namespace:ReadingTracker.Models.APIModels"
+			 x:Class="ReadingTracker.Pages.SearchPage"
+			 x:DataType="vm:SearchViewModel"
              Title="SearchPage">
-	<Grid ColumnDefinitions="*,auto">
-
+	<Grid ColumnDefinitions="*,auto" ColumnSpacing="12">
 		<!-- Main Search -->
-		<Grid Grid.Column="0" 
-			  RowSpacing="10"
-			  RowDefinitions="auto,auto,auto,auto,auto,*">
-
-			<!-- Header -->
-			<Label Grid.Row="0" 
-				   Text="Search Open Library" />
+		<Grid Grid.Column="0" RowDefinitions="auto,auto,auto,auto,*" RowSpacing="8">
+			<!-- Clear selected book -->
+			<Grid.GestureRecognizers>
+				<TapGestureRecognizer Command="{Binding ClearSelectedBookCommand}" />
+			</Grid.GestureRecognizers>
 
 			<!-- Search box -->
-			<Entry Grid.Row="1" 
-				   Placeholder="Enter book title..." 
-				   Text="{Binding SearchText}" />
-
+			<Border Grid.Row="0" Style="{StaticResource InputBox}">
+				<Entry Text="{Binding SearchText}" Placeholder="Enter book title..." />
+			</Border>
 			<!-- Search button -->
-			<Button Grid.Row="2" 
-					Text="Search" 
-					Command="{Binding SearchCommand}" />
-
+			<Button Grid.Row="1" Text="Search" Command="{Binding SearchCommand}" />
 			<!-- Activity indicator -->
-			<ActivityIndicator Grid.Row="3" 
-							   IsRunning="{Binding IsBusy}"
-							   IsEnabled="{Binding IsBusy}" />
-
+			<ActivityIndicator Grid.Row="2" IsRunning="{Binding IsBusy}" IsEnabled="{Binding IsBusy}" />
 			<!-- Error message -->
-			<Label Grid.Row="4" 
-				   Text="{Binding ErrorMessage}" />
+			<Label Grid.Row="3" Text="{Binding ErrorMessage}" 
+				   Style="{StaticResource SecondaryText}" TextColor="Red" />
 
 			<!-- Books being shown -->
-			<CollectionView Grid.Row="5" 
-							ItemsSource="{Binding SearchResults}"
-							SelectionMode="Single"
-							SelectedItem="{Binding SelectedBook}">
-				<CollectionView.ItemTemplate>
-					<DataTemplate>
-
-						<Border>
-							<Grid ColumnDefinitions="100,*">
-								<Image Grid.Column="0" 
-									   Source="{Binding CoverImageUrl}" />
-
-								<VerticalStackLayout Grid.Column="1">
-									<Label Text="{Binding Title}" />
-									<CollectionView ItemsSource="{Binding Authors}">
-										<CollectionView.ItemTemplate>
-											<DataTemplate>
-												<Label Text="{Binding}" />
-											</DataTemplate>
-										</CollectionView.ItemTemplate>
-									</CollectionView>
-									<Label Text="{Binding FirstPublishYear, StringFormat='Published: {0}'}" />
-									<Label Text="{Binding EditionCount, StringFormat='Editions: {0}'}" />
-								</VerticalStackLayout>
-							</Grid>
-						</Border>
-
-					</DataTemplate>
-				</CollectionView.ItemTemplate>
-			</CollectionView>
-
+			<CollectionView Grid.Row="4" x:Name="BooksCollection" ItemsSource="{Binding SearchResults}"
+							SelectedItem="{Binding SelectedBook, Mode=TwoWay}" SelectionMode="Single"/>
 		</Grid>
 
 		<!-- Book Detail panel -->
-		<Border Grid.Column="1"
-				Padding="15"
-				IsVisible="{Binding IsBookSelected}">
-			<ScrollView>
-
-				<VerticalStackLayout>
-					<Image Source="{Binding SelectedBook.CoverImageUrl}"
-						   WidthRequest="300"
-						   HeightRequest="400"/>
-					<Label Text="{Binding SelectedBook.Title}" />
-					<CollectionView ItemsSource="{Binding SelectedBook.Authors}">
-						<CollectionView.ItemTemplate>
-							<DataTemplate>
-								<Label Text="{Binding}" />
-							</DataTemplate>
-						</CollectionView.ItemTemplate>
-					</CollectionView>
-					<Label Text="{Binding SelectedBook.FirstPublishYear, StringFormat='Published: {0}'}" />
-					<Label Text="{Binding SelectedBook.EditionCount, StringFormat='Editions: {0}'}" />
-					<Button Text="Add to My Library"
-							Command="{Binding AddToLibraryCommand}" />
-					<Label Text="{Binding StatusMessage}" TextColor="Green" />
+		<Border Grid.Column="1" WidthRequest="300" StrokeShape="Rectangle"
+				IsVisible="{Binding IsBookSelected}" Style="{StaticResource Card}">
+			<ScrollView BindingContext="{Binding SelectedBook}" x:DataType="models:Book">
+				<VerticalStackLayout Spacing="8">
+					<!-- Cover -->
+					<Border Style="{StaticResource CoverFrame}">
+						<Image Source="{Binding CoverImageUrl}" WidthRequest="200" HeightRequest="300"/>
+					</Border>
+					<!-- Content -->
+					<Label Text="{Binding Title}" MaxLines="2" LineBreakMode="TailTruncation"
+						   Style="{StaticResource CardTitle}"/>
+					<Label Text="{Binding AuthorsStringVersion}" MaxLines="2" LineBreakMode="TailTruncation"
+						   Style="{StaticResource SecondaryText}"/>
+					<Label Text="{Binding FirstPublishYear, StringFormat='Published: {0}'}" MaxLines="2"
+						   LineBreakMode="TailTruncation" Style="{StaticResource SecondaryText}"/>
+					<Label Text="{Binding EditionCount, StringFormat='Editions: {0}'}"
+						   Style="{StaticResource SecondaryText}"/>
+					<Button Text="Add to Library" Command="{Binding AddToLibraryCommand, 
+						Source={RelativeSource AncestorType={x:Type vm:SearchViewModel}}, x:DataType=vm:SearchViewModel}" />
+					<Label Text="{Binding StatusMessage, Source={RelativeSource AncestorType={x:Type vm:SearchViewModel}}, x:DataType=vm:SearchViewModel}"
+						   Style="{StaticResource SecondaryText}"/>
 				</VerticalStackLayout>
-
 			</ScrollView>
 		</Border>
-
 	</Grid>
 </ContentPage>
