@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+					xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+					xmlns:vm="clr-namespace:ReadingTracker.ViewModels.LibraryViewModels"
+					x:Class="ReadingTracker.Resources.Templates.LibraryBooksTemplate">
+		<!-- Library & Search layouts - 1. List, 2. Grid -->
+		<!-- List Template -->
+		<DataTemplate x:Key="ListTemplate" x:DataType="vm:LibraryBookViewModel">
+			<Border Style="{StaticResource Card}">
+				<Grid ColumnDefinitions="auto,*" ColumnSpacing="8">
+					<!-- Cover -->
+					<Border Grid.Column="0" HorizontalOptions="Fill" Style="{StaticResource CoverFrame}">
+						<Image Source="{Binding CoverImageUrl}" Aspect="AspectFit"
+							   HorizontalOptions="Fill" VerticalOptions="Fill"
+							   WidthRequest="{Binding CoverWidth, Source={RelativeSource AncestorType={x:Type vm:LibraryViewModel}}}"
+							   HeightRequest="{Binding CoverHeight, Source={RelativeSource AncestorType={x:Type vm:LibraryViewModel}}}"/>
+					</Border>
+					<!-- Content -->
+					<VerticalStackLayout Grid.Column="1" Spacing="4">
+						<Label Text="{Binding Title}" Style="{StaticResource CardTitle}"/>
+						<Label Text="{Binding AuthorAndYear}" Style="{StaticResource SecondaryText}"/>
+						<Border Style="{Binding StatusBadgeStyle}">
+							<Label Text="{Binding Status}" Style="{Binding StatusBadgeTextStyle}"/>
+						</Border>
+						<Label Text="{Binding PageProgress}" Style="{StaticResource SecondaryText}"/>
+						<ProgressBar Progress="{Binding ProgressBarProgress}"/>
+						<Label Text="{Binding RatingStars}" Style="{StaticResource StarText}" />
+					</VerticalStackLayout>
+				</Grid>
+			</Border>
+		</DataTemplate>
+		<!-- Grid Template -->
+	<DataTemplate x:Key="GridTemplate" x:DataType="vm:LibraryBookViewModel">
+		<Border Style="{StaticResource Card}">
+			<VerticalStackLayout Spacing="8">
+				<!-- Cover -->
+				<Border HorizontalOptions="Fill" Style="{StaticResource CoverFrame}">
+					<Image Source="{Binding CoverImageUrl}" Aspect="AspectFit" 
+						   HorizontalOptions="Fill" VerticalOptions="Fill"
+						   WidthRequest="{Binding CoverWidth, Source={RelativeSource AncestorType={x:Type vm:LibraryViewModel}}}"
+						   HeightRequest="{Binding CoverHeight, Source={RelativeSource AncestorType={x:Type vm:LibraryViewModel}}}"/>
+				</Border>
+				<!-- Content -->
+				<Label Text="{Binding Title}" MaxLines="2" LineBreakMode="TailTruncation" Style="{StaticResource CardTitle}"/>
+				<Label Text="{Binding AuthorAndYear}" MaxLines="2" LineBreakMode="TailTruncation" Style="{StaticResource SecondaryText}"/>
+				<Border Style="{Binding StatusBadgeStyle}">
+					<Label Text="{Binding Status}" Style="{Binding StatusBadgeTextStyle}"/>
+				</Border>
+				<Grid ColumnDefinitions="*,auto" ColumnSpacing="4">
+					<Label Grid.Column="0" Text="{Binding PageProgress}" Style="{StaticResource SecondaryText}"/>
+					<Label Grid.Column="1" Text="{Binding RatingStars}" Style="{StaticResource StarText}"/>
+				</Grid>
+			</VerticalStackLayout>
+		</Border>
+	</DataTemplate>
+</ResourceDictionary>
