@@ -1,0 +1,54 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+					xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+					xmlns:vm="clr-namespace:ReadingTracker.ViewModels"
+					xmlns:models="clr-namespace:ReadingTracker.Models.APIModels"
+					x:Class="ReadingTracker.Resources.Templates.SearchBooksTemplate">
+	<!-- Library & Search layouts - 1. List, 2. Grid -->
+	<!-- List Template -->
+	<DataTemplate x:Key="SearchListTemplate" x:DataType="models:Book">
+		<Border Style="{StaticResource Card}">
+			<Grid ColumnDefinitions="auto,*" ColumnSpacing="8">
+				<!-- Cover -->
+				<Border Grid.Column="0" HorizontalOptions="Fill" Style="{StaticResource CoverFrame}">
+					<Image Source="{Binding CoverImageUrl}" Aspect="AspectFit"
+						   HorizontalOptions="Fill" VerticalOptions="Fill"
+						   WidthRequest="160" HeightRequest="240"/> <!-- Large size default -->
+				</Border>
+				<!-- Content -->
+				<VerticalStackLayout Grid.Column="1" Spacing="4">
+					<Label Text="{Binding Title}" MaxLines="2" LineBreakMode="TailTruncation"
+						   Style="{StaticResource CardTitle}"/>
+					<Label Text="{Binding AuthorsStringVersion}" MaxLines="2" LineBreakMode="TailTruncation"
+						   Style="{StaticResource SecondaryText}"/>
+					<Label Text="{Binding FirstPublishYear, StringFormat='Published: {0}'}" MaxLines="2"
+						   LineBreakMode="TailTruncation" Style="{StaticResource SecondaryText}"/>
+					<Label Text="{Binding EditionCount, StringFormat='Editions: {0}'}"
+						   Style="{StaticResource SecondaryText}"/>
+				</VerticalStackLayout>
+			</Grid>
+		</Border>
+	</DataTemplate>
+	<!-- Grid Template -->
+	<DataTemplate x:Key="SearchGridTemplate" x:DataType="models:Book">
+		<Border Style="{StaticResource Card}">
+			<VerticalStackLayout Spacing="8">
+				<!-- Cover -->
+				<Border HorizontalOptions="Fill" Style="{StaticResource CoverFrame}">
+					<Image Source="{Binding CoverImageUrl}" Aspect="AspectFit" 
+						   HorizontalOptions="Fill" VerticalOptions="Fill"
+						   WidthRequest="160" HeightRequest="240"/>
+				</Border>
+				<!-- Content -->
+				<Label Text="{Binding Title}" MaxLines="2" LineBreakMode="TailTruncation"
+				       Style="{StaticResource CardTitle}"/>
+				<Label Text="{Binding AuthorsStringVersion}" MaxLines="2" LineBreakMode="TailTruncation"
+				       Style="{StaticResource SecondaryText}"/>
+				<Label Text="{Binding FirstPublishYear, StringFormat='Published: {0}'}" MaxLines="2"
+					   LineBreakMode="TailTruncation" Style="{StaticResource SecondaryText}"/>
+				<Label Text="{Binding EditionCount, StringFormat='Editions: {0}'}"
+					   Style="{StaticResource SecondaryText}"/>
+			</VerticalStackLayout>
+		</Border>
+	</DataTemplate>
+</ResourceDictionary>
