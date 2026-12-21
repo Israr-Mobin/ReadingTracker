@@ -1,34 +1,28 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="ReadingTracker.Pages.StatisticsPage"
 			 xmlns:drawable="clr-namespace:ReadingTracker.Charts.StatisticsCharts" 
-             Title="StatisticsPage">
+			 xmlns:vm="clr-namespace:ReadingTracker.ViewModels"
+			 xmlns:models="clr-namespace:ReadingTracker.Models.StatisticsModels"
+             x:Class="ReadingTracker.Pages.StatisticsPage"
+			 x:DataType="vm:StatisticsViewModel"
+             Title="Statistics">
 	
 	<ScrollView>
 		<VerticalStackLayout>
-            <Label 
-                Text="Welcome to .NET MAUI!"
-                VerticalOptions="Center" 
-                HorizontalOptions="Center" />
-			
 			<!-- ProgressBar -->
 			<Border>
 				<Grid ColumnDefinitions="*,*">
 					<GraphicsView Grid.Column="0"
 								  x:Name="ProgressBarView"
-								  Drawable="{Binding ProgressBar}" 
-								  WidthRequest="120" 
-								  HeightRequest="120" />
+								  Drawable="{Binding ProgressBar}"/>
 					<Label Grid.Column="0"
-						   Text="{Binding ProgressBarProgress, StringFormat='{0}%'}"
-						   HorizontalOptions="Center"
-						   VerticalOptions="Center"/>
+						   Text="{Binding ProgressBarProgress, StringFormat='{0}%'}"/>
 					
 					<VerticalStackLayout Grid.Column="1">
-						<Label Text="Year" />
-						<Label Text="PieChartCount" />
-						<Label Text="GoalReachNum" />
+						<Label Text="{Binding Year, StringFormat='{0} reading challenges'}" />
+						<Label Text="{Binding CompletedText}" />
+						<Label Text="{Binding GoalText}" />
 					</VerticalStackLayout>
 				</Grid>
 			</Border>
@@ -38,49 +32,38 @@
 				<Border Grid.Column="0">
 					<VerticalStackLayout>
 						<Label Text="Average rating" />
-						<Label Text="Rating" />
+						<Label Text="{Binding AverageRatingText, StringFormat='{0} ★'}" />
 					</VerticalStackLayout>
 				</Border>
 				<Border Grid.Column="1">
 					<VerticalStackLayout>
-						<Label Text="Top author" />
-						<Label Text="Author" />
+						<Label Text="Top author" 
+							   Style="{StaticResource SecondaryText}"/>
+						<Label Text="{Binding TopAuthorText}" />
 					</VerticalStackLayout>
 				</Border>
 			</Grid>
 			
 			<!-- Bar chart -->
-			<Border>
+			<Border Style="{StaticResource Card}">
 				<VerticalStackLayout>
-
 					<Label Text="Books completed per month" />
-
-					<Grid x:Name="BarChartGrid"
-						  RowDefinitions="*"
-						  ColumnDefinitions="*,*,*,*,*,*,*,*,*,*,*,*"
+					<Grid ColumnDefinitions="*,*,*,*,*,*,*,*,*,*,*,*"
+						  x:Name="BarChartGrid"
 						  BindableLayout.ItemsSource="{Binding BarChartItems}">
-
 						<BindableLayout.ItemTemplate>
-							<DataTemplate>
+							<DataTemplate x:DataType="models:BarChartItem">
 								<Grid Grid.Column="{Binding ColumnIndex}"
-									  RowDefinitions="*,*">
+									  RowDefinitions="*,auto">
 									<BoxView Grid.Row="0" 
-											 HeightRequest="{Binding Value}"
-											 VerticalOptions="End"
-											 HorizontalOptions="Center"
-											 WidthRequest="20"
-											 CornerRadius="5, 5, 0, 0"
-											 />
-									
+											 Style="{StaticResource ChartBar}"
+											 HeightRequest="{Binding BarHeight}"/>
 									<Label Grid.Row="1" 
-										   Text="{Binding Month}" 
-										   HorizontalOptions="Center"/>
+										   Text="{Binding Month}" />
 								</Grid>
 							</DataTemplate>
 						</BindableLayout.ItemTemplate>
-
 					</Grid>
-					
 				</VerticalStackLayout>
 			</Border>
 			
