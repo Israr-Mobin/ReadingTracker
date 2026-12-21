@@ -4,6 +4,8 @@ namespace ReadingTracker.Charts.StatisticsCharts;
 public class ProgressBarDrawable : IDrawable
 {
 	public float Progress { get; set; }
+	public Color TrackColor { get; set; } = Colors.LightGray; // Back(helps me cause i am getting confused with them)
+	public Color FillColor { get; set; } = Colors.Green; // Front
 	public void Draw(ICanvas canvas, RectF dirtyRect)
 	{
 		float strokeSize = 12;
@@ -14,20 +16,17 @@ public class ProgressBarDrawable : IDrawable
 		// Background circle 
 		canvas.StrokeLineCap = LineCap.Round;
 		canvas.StrokeSize = strokeSize;
-		canvas.StrokeColor = Colors.LightGray;
+		canvas.StrokeColor = TrackColor;
 		
 		canvas.DrawEllipse(x, y, size, size);
 
 		// Foreground arc (progress)
-		canvas.StrokeColor = Colors.Green;
+		canvas.StrokeColor = FillColor;
 		
 		// Porgres bar start, end angles
 		float startAngle = 90f;
 		float sweepAngle = (Progress / 100f) * 360f;
 		float endAngle = startAngle - sweepAngle;
-		Debug.WriteLine($"startAngle {startAngle}");
-		Debug.WriteLine($"sweepAngle {sweepAngle}");
-		Debug.WriteLine($"endAngle {endAngle}");
 		if (Progress >= 100f)
 		{
 			canvas.DrawEllipse(x, y, size, size);
