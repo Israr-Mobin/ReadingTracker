@@ -7,8 +7,9 @@
              x:Class="ReadingTracker.Pages.SettingsPage"
 			 x:DataType="vm:SettingsViewModel" 
              Title="SettingsPage">
-	<VerticalStackLayout>
 
+	<VerticalStackLayout>
+		
 		<CollectionView ItemsSource="{Binding SettingRows}">
 			<CollectionView.ItemTemplate>
 				<DataTemplate x:DataType="vm:SettingsRowViewModel">
@@ -21,7 +22,6 @@
 			</CollectionView.ItemTemplate>
 		</CollectionView>
 
-		<Button Text="Press" Command="{Binding p}" />
-
 	</VerticalStackLayout>
+	
 </ContentPage>
