@@ -13,14 +13,13 @@ public partial class StatisticsPage : ContentPage
 		// Connecting MVVM
 		_viewModel = viewModel;
 		BindingContext = _viewModel;
+	}
 
-		// ProgressBarChart recreation lambda
-		_viewModel.PropertyChanged += (s, e) =>
-		{
-			if (e.PropertyName == nameof(_viewModel.ProgressBarProgress))
-			{
-				ProgressBarView.Invalidate();
-			}
-		};
+	// Refreshing all the data when the page appears
+	protected override void OnAppearing()
+	{
+		base.OnAppearing();
+		_viewModel.Refresh();
+		ProgressBarView.Invalidate(); // redraw the progress ring
 	}
 }
