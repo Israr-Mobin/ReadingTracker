@@ -1,10 +1,12 @@
 ﻿using ReadingTracker.Models.APIModels;
+using ReadingTracker.Models.SettingsModels;
 using ReadingTracker.Services.APIServices;
+using ReadingTracker.Services.LibraryServices;
+using ReadingTracker.Services.SettingService;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
-using System.Runtime.CompilerServices;
 using System.Diagnostics;
-using ReadingTracker.Services.LibraryServices;
+using System.Runtime.CompilerServices;
 
 namespace ReadingTracker.ViewModels;
 
@@ -14,8 +16,12 @@ public class SearchViewModel : INotifyPropertyChanged
 	// Notify change veraibles
 	public event PropertyChangedEventHandler? PropertyChanged;
 	// Properties + Fields
+	// API service instance and libraryservice which holds the books as well
 	private OpenLibraryService _openLibraryService;
 	private MyLibraryService _myLibraryService;
+	private AppSettingsService _appSettingsService;
+	// Search text of api
+	private DateTime _lastSearchText;
 	private string _searchText = "";
 	public string SearchText
 	{
@@ -23,6 +29,7 @@ public class SearchViewModel : INotifyPropertyChanged
 		set
 		{
 			_searchText = value;
+			if (value != null) _lastSearchText = DateTime.UtcNow;
 			OnPropertyChanged(nameof(SearchText));
 		}
 	}
@@ -58,6 +65,7 @@ public class SearchViewModel : INotifyPropertyChanged
 		}
 	}
 	// Selected book detail panel
+	private DateTime _lastSelectedBookTime;
 	private Book? _selectedBook;
 	public Book? SelectedBook
 	{
@@ -65,27 +73,42 @@ public class SearchViewModel : INotifyPropertyChanged
 		set
 		{
 			_selectedBook = value;
+			if (value != null) _lastSelectedBookTime = DateTime.UtcNow;
 			OnPropertyChanged(nameof(SelectedBook));
 			OnPropertyChanged(nameof(IsBookSelected));
+			StatusMessage = "";
 		}
 	}
 	// Calculated property 
 	public bool IsBookSelected => SelectedBook != null;
-
+	// settings layout - computed properties
+	public bool IsGrid => _appSettingsService.Layout == LibraryLayout.Grid;
+	public ItemsLayout BooksCurrentLayout => IsGrid ? new GridItemsLayout(4, ItemsLayoutOrientation.Vertical) : new LinearItemsLayout(ItemsLayoutOrientation.Vertical);
+	public string BooksCurrentTemplateString => IsGrid ? "SearchGridTemplate" : "SearchListTemplate";
 	// Commands
 	public Command SearchCommand { get; }
 	public Command AddToLibraryCommand { get; }
+	public Command ClearSelectedBookCommand { get; }
 
 	// Constructor
-	public SearchViewModel(OpenLibraryService openLibraryService, MyLibraryService myLibraryService)
+	public SearchViewModel(OpenLibraryService openLibraryService, MyLibraryService myLibraryService, AppSettingsService appSettingsService)
 	{
 		// DI singleton for more info look at MauiPorgram.cs
 		_openLibraryService = openLibraryService;
 		_myLibraryService = myLibraryService;
+		_appSettingsService = appSettingsService;
 		// Search command - button or entyr completed ill implement it
 		SearchCommand = new Command(async () => await SearchBooksAsync());
 		// Adding a book to library
 		AddToLibraryCommand = new Command(async () => await OnAddToLibrary());
+
+		// Clearing Book command
+		ClearSelectedBookCommand = new Command(() =>
+		{
+			if ((DateTime.UtcNow - _lastSelectedBookTime).TotalMilliseconds < 250) return; // Clicked a book dont run clearselection
+			if ((DateTime.UtcNow - _lastSearchText).TotalMilliseconds < 250) return; // Search is clicked dont cancel
+			SelectedBook = null;
+		});
 	}
 
 	// METHODS
@@ -137,6 +160,6 @@ public class SearchViewModel : INotifyPropertyChanged
 		if (SelectedBook == null) return;
 
 		bool added = await _myLibraryService.AddAsync(SelectedBook);
-		StatusMessage = added ? "": "That book is already in your library.";
+		StatusMessage = added ? "Added to library!": "That book is already in your library.";
 	}
 }
