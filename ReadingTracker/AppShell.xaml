@@ -4,27 +4,25 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:pages="clr-namespace:ReadingTracker.Pages"
-    Title="ReadingTracker">
 	
-	<!-- Platform specific configuration -->
-	<Shell.FlyoutBehavior>
-		<OnPlatform x:TypeArguments="FlyoutBehavior">
-			<On Platform="WinUI" Value="Locked" />
-			<On Platform="Android" Value="Disabled" />
-		</OnPlatform>
-	</Shell.FlyoutBehavior>
+	FlyoutBehavior="{OnPlatform WinUI=Locked, Default=Disabled}"
+	Shell.TabBarIsVisible="{OnPlatform WinUI=False, Default=True}"
+	FlyoutWidth="240"
+	FlyoutBackgroundColor="{AppThemeBinding Light={StaticResource SidebarBgLight}, Dark={StaticResource SidebarBgDark}}">
+	
 
-	<!-- Pages -->
-	<FlyoutItem Title="Library" Route="LibraryPage">
-		<ShellContent ContentTemplate="{DataTemplate pages:LibraryPage}" />
-	</FlyoutItem>
-	<FlyoutItem Title="Search" Route="SearchPage">
-		<ShellContent ContentTemplate="{DataTemplate pages:SearchPage}" />
-	</FlyoutItem>
-	<FlyoutItem Title="Statistics" Route="StatisticsPage">
-		<ShellContent ContentTemplate="{DataTemplate pages:StatisticsPage}" />
-	</FlyoutItem>
-	<FlyoutItem Title="Settings" Route="SettingsPage">
-		<ShellContent ContentTemplate="{DataTemplate pages:SettingsPage}" />
+	<!-- App Header -->
+	<Shell.FlyoutHeader>
+		<Label Text="Reading Tracker" 
+			   Style="{StaticResource AppTitle}"/>
+	</Shell.FlyoutHeader>
+	
+	<!-- Pages - tabbar on android or others and sidebar on windows -->
+	<FlyoutItem FlyoutDisplayOptions="AsMultipleItems">
+		<ShellContent Title="Search" Icon="page_search.png" ContentTemplate="{DataTemplate pages:SearchPage}" />
+		<ShellContent Title="Library" Icon="page_library.png" ContentTemplate="{DataTemplate pages:LibraryPage}"/>
+		<ShellContent Title="Statistics" Icon="page_stats.png" ContentTemplate="{DataTemplate pages:StatisticsPage}"/>
+		<ShellContent Title="Settings" Icon="page_settings.png" ContentTemplate="{DataTemplate pages:SettingsPage}"/>
 	</FlyoutItem>
 </Shell>
+		
