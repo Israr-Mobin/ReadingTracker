@@ -4,10 +4,69 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
 	
 	<!-- Reading Tracker Styles -->
+	<!-- Sidebar pages swap area -->
+	<Style TargetType="Shell" ApplyToDerivedTypes="True">
+		<Setter Property="Shell.BackgroundColor" Value="{AppThemeBinding Light={StaticResource BgLight}, Dark={StaticResource BgDark}}" />
+		<Setter Property="Shell.ForegroundColor" Value="{AppThemeBinding Light={StaticResource PrimaryTextLight}, Dark={StaticResource PrimaryTextDark}}" />
+		<Setter Property="Shell.TitleColor" Value="{AppThemeBinding Light={StaticResource PrimaryTextLight}, Dark={StaticResource PrimaryTextDark}}" />
+		<Setter Property="Shell.TabBarBackgroundColor" Value="{AppThemeBinding Light={StaticResource SurfaceLight}, Dark={StaticResource SurfaceDark}}" />
+		<Setter Property="Shell.TabBarForegroundColor" Value="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+		<Setter Property="Shell.TabBarTitleColor" Value="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+		<Setter Property="Shell.TabBarUnselectedColor" Value="{AppThemeBinding Light={StaticResource SecondaryTextLight}, Dark={StaticResource SecondaryTextDark}}" />
+		<Setter Property="FlyoutBackgroundColor" Value="{AppThemeBinding Light={StaticResource SidebarBgLight}, Dark={StaticResource SidebarBgDark}}"/>
+		<!-- Not edited -->
+		<Setter Property="Shell.DisabledColor" Value="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray950}}" />
+		<Setter Property="Shell.UnselectedColor" Value="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray200}}" />
+		<Setter Property="Shell.NavBarHasShadow" Value="False" />
+	</Style>
+	
 	<!-- Page -->
 	<Style TargetType="Page" ApplyToDerivedTypes="True">
 		<Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource BgLight}, Dark={StaticResource BgDark}}" />
 	</Style>
+    
+	<!-- TEXTS -->
+	<!-- Base text will be inherited by all other texts -->
+	<Style x:Key="BodyText" TargetType="Label">
+		<Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource PrimaryTextLight}, Dark={StaticResource PrimaryTextDark}}"/>
+		<Setter Property="FontSize" Value="14"/> <!-- 14 looks the best -->
+	</Style>
+	<!-- App title -->
+	<Style x:Key="AppTitle" TargetType="Label">
+		<Setter Property="TextColor" Value="White"/>
+		<Setter Property="FontFamily" Value="OpenSansSemiBold"/>
+		<Setter Property="FontSize" Value="22"/>
+		<Setter Property="FontAttributes" Value="Bold"/>
+		<Setter Property="Margin" Value="20,28,20,20"/>
+	</Style>
+	<!-- Page titles style -->
+	<Style x:Key="PageTitle" TargetType="Label" BasedOn="{StaticResource BodyText}">
+		<Setter Property="FontSize" Value="30"/>
+		<Setter Property="FontAttributes" Value="Bold"/>
+		<Setter Property="FontFamily" Value="OpenSansSemiBold"/>
+	</Style>
+    <!-- Book titles or section headings -->
+	<Style x:Key="CardTitle" TargetType="Label" BasedOn="{StaticResource BodyText}">
+		<Setter Property="FontSize" Value="17"/>
+		<Setter Property="FontAttributes" Value="Bold"/>
+	</Style>
+	
+	<!-- book - Author and first publish, statspage - rating and top author -->
+	<Style x:Key="SecondaryText" TargetType="Label" BasedOn="{StaticResource BodyText}">
+		<Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource SecondaryTextLight}, Dark={StaticResource SecondaryTextDark}}"/>
+		<Setter Property="FontSize" Value="13"/>
+	</Style>
+	<!-- values in stat page - top author value and rating value and goal text value -->
+	<Style x:Key="StatValue" TargetType="Label" BasedOn="{StaticResource BodyText}">
+		<Setter Property="FontSize" Value="22"/>
+		<Setter Property="FontAttributes" Value="Bold"/>
+	</Style>
+	<!-- Rating star colours -->
+	<Style x:Key="StarText" TargetType="Label" BasedOn="{StaticResource BodyText}">
+		<Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource StarsLight}, Dark={StaticResource StarsDark}}"/>
+	</Style>
+
+	<!-- BORDERS/COVERS + Their texts as well if they have dynamic colours -->
 	<!-- Cards -->
 	<Style x:Key="Card" TargetType="Border">
 		<Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource SurfaceLight}, Dark={StaticResource SurfaceDark}}" />
@@ -16,12 +75,40 @@
 		<Setter Property="StrokeShape" Value="RoundRectangle 16" />
 		<Setter Property="Padding" Value="12" />
 	</Style>
-	<!-- Status Badges "Want" Bg & Text Styles -->
+	<!-- Book cover frame - border -->
+	<Style x:Key="CoverFrame" TargetType="Border">
+		<Setter Property="StrokeThickness" Value="0"/>
+		<Setter Property="StrokeShape" Value="RoundRectangle 8"/>
+		<Setter Property="Padding" Value="0"/>
+		<Setter Property="HorizontalOptions" Value="Start"/>
+		<Setter Property="VerticalOptions" Value="Start"/>
+	</Style>
+	<!-- Input boxe cover anywhere i write something -->
+	<Style x:Key="InputBox" TargetType="Border" BasedOn="{StaticResource Card}">
+		<Setter Property="StrokeShape" Value="RoundRectangle 14"/>
+	</Style>
+	<!-- Filter chips of status badges -->
+	<Style x:Key="Chip" TargetType="Border" BasedOn="{StaticResource Card}">
+		<Setter Property="Padding" Value="16, 8"/>
+	</Style>
+	<!-- Chip selected border color -->
+	<Style x:Key="ChipSelected" TargetType="Border" BasedOn="{StaticResource Chip}">
+		<Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}"/>
+		<Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}"/>
+	</Style>
+	<!-- Chip normal text -->
+	<Style x:Key="ChipText" TargetType="Label" BasedOn="{StaticResource BodyText}"/>
+	<!-- Chip selected text -->
+	<Style x:Key="ChipSelectedText" TargetType="Label" BasedOn="{StaticResource BodyText}">
+		<Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource OnPrimaryLight}, Dark={StaticResource OnPrimaryDark}}"/>
+		<Setter Property="FontAttributes" Value="Bold"/>
+	</Style>
+	<!-- Status Badges "Want" Bg & Text - these lives inside the book cover -->
 	<Style x:Key="BadgeWant" TargetType="Border">
 		<Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource WantBgLight}, Dark={StaticResource WantBgDark}}" />
 		<Setter Property="StrokeThickness" Value="0" />
-		<Setter Property="StrokeShape" Value="RoundRectangle 10" />
-		<Setter Property="Padding" Value="10, 3" />
+		<Setter Property="StrokeShape" Value="RoundRectangle 10" /> <!-- RoundRectangle intellisense doesnt help -->
+		<Setter Property="Padding" Value="10, 3" /> <!-- left, top, right, bottom - clockwise -->
 		<Setter Property="HorizontalOptions" Value="Start" />
 	</Style>
 	<Style x:Key="BadgeWantText" TargetType="Label">
@@ -30,35 +117,62 @@
 		<Setter Property="FontAttributes" Value="Bold" />
 	</Style>
 	<!-- Status Badges "Reading" Bg & Text Styles -->
-	<Style x:Key="BadgeReading" TargetType="Border">
+	<Style x:Key="BadgeReading" TargetType="Border" BasedOn="{StaticResource BadgeWant}">
 		<Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource ReadingBgLight}, Dark={StaticResource ReadingBgDark}}" />
-		<Setter Property="StrokeThickness" Value="0" />
-		<Setter Property="StrokeShape" Value="RoundRectangle 10" />
-		<Setter Property="Padding" Value="10, 3" />
-		<Setter Property="HorizontalOptions" Value="Start" />
 	</Style>
-	<Style x:Key="BadgeReadingText" TargetType="Label">
+	<Style x:Key="BadgeReadingText" TargetType="Label" BasedOn="{StaticResource BadgeWantText}">
 		<Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource ReadingTextLight}, Dark={StaticResource ReadingTextDark}}" />
-		<Setter Property="FontSize" Value="12" />
-		<Setter Property="FontAttributes" Value="Bold" />
 	</Style>
 	<!-- Status Badges "Completed" Bg & Text Styles -->
-	<Style x:Key="BadgeCompleted" TargetType="Border">
+	<Style x:Key="BadgeCompleted" TargetType="Border" BasedOn="{StaticResource BadgeWant}">
 		<Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource CompletedBgLight}, Dark={StaticResource CompletedBgDark}}" />
-		<Setter Property="StrokeThickness" Value="0" />
-		<Setter Property="StrokeShape" Value="RoundRectangle 10" />
-		<Setter Property="Padding" Value="10, 3" />
-		<Setter Property="HorizontalOptions" Value="Start" />
 	</Style>
-	<Style x:Key="BadgeCompletedText" TargetType="Label">
+	<Style x:Key="BadgeCompletedText" TargetType="Label" BasedOn="{StaticResource BadgeWantText}">
 		<Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource CompletedTextLight}, Dark={StaticResource CompletedTextDark}}" />
-		<Setter Property="FontSize" Value="12" />
-		<Setter Property="FontAttributes" Value="Bold" />
 	</Style>
-
-
-
-
+	
+	<!-- Boxes(Entry, Editor, Picker) & Button, Progressbar -->
+	<!-- Entry, Picker, Editor Text colours -->
+	<Style TargetType="Entry">
+		<Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource PrimaryTextLight}, Dark={StaticResource PrimaryTextDark}}"/>
+		<Setter Property="PlaceholderColor" Value="{AppThemeBinding Light={StaticResource SecondaryTextLight}, Dark={StaticResource SecondaryTextDark}}"/>
+		<Setter Property="BackgroundColor" Value="Transparent"/>
+		<!-- No backgroudnd colour if have any -->
+	</Style>
+	<Style TargetType="Editor">
+		<Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource PrimaryTextLight}, Dark={StaticResource PrimaryTextDark}}"/>
+		<Setter Property="PlaceholderColor" Value="{AppThemeBinding Light={StaticResource SecondaryTextLight}, Dark={StaticResource SecondaryTextDark}}"/>
+		<Setter Property="BackgroundColor" Value="Transparent"/>
+	</Style>
+	<!-- Picker doesnt have placholder so titlecolor but i am not using title so yeah -->
+	<Style TargetType="Picker">
+		<!--<Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource PrimaryTextLight}, Dark={StaticResource PrimaryTextDark}}"/>-->
+		<Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource SecondaryTextLight}, Dark={StaticResource SecondaryTextDark}}"/>
+		<Setter Property="BackgroundColor" Value="Transparent"/>
+	</Style>
+	<!-- Buttons takes Primary and OnPrimary which is text of Priamry -->
+	<Style TargetType="Button">
+		<Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}"/>
+		<Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource OnPrimaryLight}, Dark={StaticResource OnPrimaryDark}}"/>
+		<Setter Property="FontAttributes" Value="Bold"/>
+		<Setter Property="CornerRadius" Value="12"/>
+		<Setter Property="Padding" Value="18,10"/>
+	</Style>
+	<!-- Progress bar -->
+	<Style TargetType="ProgressBar">
+		<Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource ProgressbarTrackLight}, Dark={StaticResource ProgressbarTrackDark}}"/>
+		<Setter Property="ProgressColor" Value="{AppThemeBinding Light={StaticResource ProgressbarFillLight}, Dark={StaticResource ProgressbarFillDark}}"/>
+	</Style>
+	
+	<!-- Bar chart - Bar -->
+	<Style x:Key="ChartBar" TargetType="BoxView">
+		<Setter Property="Color" Value="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}"/>
+		<Setter Property="WidthRequest" Value="20"/>
+		<Setter Property="CornerRadius" Value="5,5, 0,0"/>
+		<Setter Property="HorizontalOptions" Value="Center"/>
+		<Setter Property="VerticalOptions" Value="End"/>
+	</Style>
+	
 
 
 
@@ -83,6 +197,7 @@
         <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource Gray950}, Dark={StaticResource Gray200}}" />
     </Style>
 
+	<!-- 
     <Style TargetType="Button">
         <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource PrimaryDarkText}}" />
         <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
@@ -108,6 +223,7 @@
             </VisualStateGroupList>
         </Setter>
     </Style>
+	-->
 
     <Style TargetType="CheckBox">
         <Setter Property="Color" Value="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource White}}" />
@@ -148,6 +264,7 @@
         </Setter>
     </Style>
 
+	<!--
     <Style TargetType="Editor">
         <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Black}, Dark={StaticResource White}}" />
         <Setter Property="BackgroundColor" Value="Transparent" />
@@ -169,7 +286,8 @@
             </VisualStateGroupList>
         </Setter>
     </Style>
-
+    -->
+	<!--
     <Style TargetType="Entry">
         <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Black}, Dark={StaticResource White}}" />
         <Setter Property="BackgroundColor" Value="Transparent" />
@@ -191,7 +309,7 @@
             </VisualStateGroupList>
         </Setter>
     </Style>
-
+    -->
     <Style TargetType="ImageButton">
         <Setter Property="Opacity" Value="1" />
         <Setter Property="BorderColor" Value="Transparent"/>
@@ -247,6 +365,7 @@
         <Setter Property="HorizontalTextAlignment" Value="Center" />
     </Style>
 
+	<!--
     <Style TargetType="Picker">
         <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource White}}" />
         <Setter Property="TitleColor" Value="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource Gray200}}" />
@@ -269,7 +388,9 @@
             </VisualStateGroupList>
         </Setter>
     </Style>
+	-->
 
+	<!--
     <Style TargetType="ProgressBar">
         <Setter Property="ProgressColor" Value="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource White}}" />
         <Setter Property="VisualStateManager.VisualStateGroups">
@@ -285,7 +406,7 @@
             </VisualStateGroupList>
         </Setter>
     </Style>
-
+    -->
     <Style TargetType="RadioButton">
         <Setter Property="BackgroundColor" Value="Transparent"/>
         <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Black}, Dark={StaticResource White}}" />
@@ -463,6 +584,8 @@
 
     
 
+	<!-- Shell style i am editing it -->
+	<!--
     <Style TargetType="Shell" ApplyToDerivedTypes="True">
         <Setter Property="Shell.BackgroundColor" Value="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource OffBlack}}" />
         <Setter Property="Shell.ForegroundColor" Value="{AppThemeBinding Light={StaticResource Black}, Dark={StaticResource SecondaryDarkText}}" />
@@ -475,6 +598,7 @@
         <Setter Property="Shell.TabBarTitleColor" Value="{AppThemeBinding Light={StaticResource Magenta}, Dark={StaticResource White}}" />
         <Setter Property="Shell.TabBarUnselectedColor" Value="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource Gray200}}" />
     </Style>
+	-->
 
     <Style TargetType="NavigationPage">
         <Setter Property="BarBackgroundColor" Value="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource OffBlack}}" />
