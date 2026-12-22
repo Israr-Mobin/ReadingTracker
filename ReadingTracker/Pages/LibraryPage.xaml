@@ -7,7 +7,7 @@
 			 x:DataType="vm:LibraryViewModel"
 			 x:Name="root">
 	<!-- Main library view -->
-	<Grid ColumnDefinitions="*,auto" ColumnSpacing="12" RowSpacing="12">
+	<Grid ColumnDefinitions="*,auto" ColumnSpacing="12" RowSpacing="12" Padding="12">
 		<!-- Main -->
 		<Grid Grid.Column="0" RowDefinitions="auto,auto,*" RowSpacing="8">
 			<!-- Clear selected book if tap outside the books -->
@@ -16,17 +16,17 @@
 			</Grid.GestureRecognizers>
 			
 			<!-- Search bar & Sort picker -->
-			<Grid Grid.Row="0" ColumnDefinitions="*,300" ColumnSpacing="4">
+			<Grid Grid.Row="0" ColumnDefinitions="*,auto" ColumnSpacing="4">
 				<!-- Search bar -->
 				<Border Grid.Column="0" Style="{StaticResource InputBox}">
 					<Grid ColumnDefinitions="auto,*" ColumnSpacing="8">
-						<Image Grid.Column="0" Source="searchIcon.png" Aspect="AspectFit"
+						<Image Grid.Column="0" Source="search_box_icon.png" Aspect="AspectFit"
 							   WidthRequest="20" HeightRequest="20" />
 						<Entry Grid.Column="1" Text="{Binding SearchText}"
 							   Placeholder="Search my books" />
 					</Grid>
 				</Border>
-				<!-- Sort -->
+				<!-- Sort - 150 looks ok but ill check it on phone -->
 				<Border Grid.Column="1" Style="{StaticResource InputBox}">
 					<Picker x:Name="SortPicker" ItemsSource="{x:Static settings:SettingOptions.Sort}"
 							ItemDisplayBinding="{Binding Text}" x:DataType="settings:SettingOption"/>
@@ -34,40 +34,108 @@
 			</Grid>
 
 			<!-- Status Badges -->
-			<HorizontalStackLayout Grid.Row="1" Spacing="4">
-				<Border Style="{StaticResource Chip}">
-					<Label Text="All" Style="{StaticResource ChipText}">
-						<Label.GestureRecognizers>
-							<TapGestureRecognizer Command="{Binding StatusFilterCommand}" 
-												  CommandParameter="All" />
-						</Label.GestureRecognizers>
-					</Label>
-				</Border> 
-				<Border Style="{StaticResource Chip}">
-					<Label Text="Want to Read" Style="{StaticResource ChipText}">
-						<Label.GestureRecognizers>
-							<TapGestureRecognizer Command="{Binding StatusFilterCommand}"
-												  CommandParameter="Want to Read" />
-						</Label.GestureRecognizers>
-					</Label>
-				</Border>
-				<Border Style="{StaticResource Chip}">
-					<Label Text="Currently Reading" Style="{StaticResource ChipText}">
-						<Label.GestureRecognizers>
-							<TapGestureRecognizer Command="{Binding StatusFilterCommand}"
-												  CommandParameter="Currently Reading" />
-						</Label.GestureRecognizers>
-					</Label>
-				</Border>
-				<Border Style="{StaticResource Chip}">
-					<Label Text="Completed" Style="{StaticResource ChipText}">
-						<Label.GestureRecognizers>
-							<TapGestureRecognizer Command="{Binding StatusFilterCommand}"
-												  CommandParameter="Completed" />
-						</Label.GestureRecognizers>
-					</Label>
-				</Border>
-			</HorizontalStackLayout>
+			<!-- Wrapped it into scrolview so in phone if it is out they can scrol -->
+			<ScrollView Grid.Row="1" Orientation="Horizontal" HorizontalScrollBarVisibility="Never"> <!-- Never means the scroll bar -->
+				<HorizontalStackLayout Spacing="4">
+					<!-- All -->
+					<Border Style="{StaticResource Chip}">
+						<!-- Tapgesture there are easiar ways but times is limited so ill take the triggers route -->
+						<Border.GestureRecognizers>
+							<TapGestureRecognizer Command="{Binding StatusFilterCommand}" CommandParameter="All" />
+						</Border.GestureRecognizers>
+						<!-- Trigger for border -->
+						<Border.Triggers>
+							<DataTrigger TargetType="Border" Binding="{Binding SelectedStatus}" Value="All">
+								<Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}"/>
+								<Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}"/>
+							</DataTrigger>
+						</Border.Triggers>
+
+						<Label Text="All" Style="{StaticResource ChipText}">
+							<!-- Trigger for label -->
+							<Label.Triggers>
+								<DataTrigger TargetType="Label" Binding="{Binding SelectedStatus}" Value="All">
+									<Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource OnPrimaryLight}, Dark={StaticResource OnPrimaryDark}}"/>
+									<Setter Property="FontAttributes" Value="Bold"/>
+								</DataTrigger>
+							</Label.Triggers>
+						</Label>
+					</Border>
+					<!-- Want to Read-->
+					<Border Style="{StaticResource Chip}">
+						<!-- Tapgesture there are easiar ways but times is limited so ill take the triggers route -->
+						<Border.GestureRecognizers>
+							<TapGestureRecognizer Command="{Binding StatusFilterCommand}" CommandParameter="Want to Read" />
+						</Border.GestureRecognizers>
+						<!-- Trigger for border -->
+						<Border.Triggers>
+							<DataTrigger TargetType="Border" Binding="{Binding SelectedStatus}" Value="Want to Read">
+								<Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}"/>
+								<Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}"/>
+							</DataTrigger>
+						</Border.Triggers>
+
+						<Label Text="Want to Read" Style="{StaticResource ChipText}">
+							<!-- Trigger for label -->
+							<Label.Triggers>
+								<DataTrigger TargetType="Label" Binding="{Binding SelectedStatus}" Value="Want to Read">
+									<Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource OnPrimaryLight}, Dark={StaticResource OnPrimaryDark}}"/>
+									<Setter Property="FontAttributes" Value="Bold"/>
+								</DataTrigger>
+							</Label.Triggers>
+						</Label>
+					</Border>
+					<!-- Currently Reading -->
+					<Border Style="{StaticResource Chip}">
+						<!-- Tapgesture there are easiar ways but times is limited so ill take the triggers route -->
+						<Border.GestureRecognizers>
+							<TapGestureRecognizer Command="{Binding StatusFilterCommand}" CommandParameter="Currently Reading" />
+						</Border.GestureRecognizers>
+						<!-- Trigger for border -->
+						<Border.Triggers>
+							<DataTrigger TargetType="Border" Binding="{Binding SelectedStatus}" Value="Currently Reading">
+								<Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}"/>
+								<Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}"/>
+							</DataTrigger>
+						</Border.Triggers>
+
+						<Label Text="Currently Reading" Style="{StaticResource ChipText}">
+							<!-- Trigger for label -->
+							<Label.Triggers>
+								<DataTrigger TargetType="Label" Binding="{Binding SelectedStatus}" Value="Currently Reading">
+									<Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource OnPrimaryLight}, Dark={StaticResource OnPrimaryDark}}"/>
+									<Setter Property="FontAttributes" Value="Bold"/>
+								</DataTrigger>
+							</Label.Triggers>
+						</Label>
+					</Border>
+					<!-- Completed -->
+					<Border Style="{StaticResource Chip}">
+						<!-- Tapgesture there are easiar ways but times is limited so ill take the triggers route -->
+						<Border.GestureRecognizers>
+							<TapGestureRecognizer Command="{Binding StatusFilterCommand}" CommandParameter="Completed" />
+						</Border.GestureRecognizers>
+						<!-- Trigger for border -->
+						<Border.Triggers>
+							<DataTrigger TargetType="Border" Binding="{Binding SelectedStatus}" Value="Completed">
+								<Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}"/>
+								<Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}"/>
+							</DataTrigger>
+						</Border.Triggers>
+
+						<Label Text="Completed" Style="{StaticResource ChipText}">
+							<!-- Trigger for label -->
+							<Label.Triggers>
+								<DataTrigger TargetType="Label" Binding="{Binding SelectedStatus}" Value="Completed">
+									<Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource OnPrimaryLight}, Dark={StaticResource OnPrimaryDark}}"/>
+									<Setter Property="FontAttributes" Value="Bold"/>
+								</DataTrigger>
+							</Label.Triggers>
+						</Label>
+					</Border>
+				</HorizontalStackLayout>
+			</ScrollView>
+			
 
 			<!-- Collection items - Books -->
 			<CollectionView Grid.Row="2" x:Name="BooksCollection"
@@ -77,49 +145,62 @@
 		</Grid>
 
 		<!-- Details dragout (sidebar) -->
-		<Border Grid.Column="1" WidthRequest="300" StrokeShape="Rectangle"
+		<Border Grid.Column="1" x:Name="DetailsPanel" WidthRequest="300" StrokeShape="Rectangle"
 				IsVisible="{Binding IsBookSelected}" Style="{StaticResource Card}">
-			<ScrollView x:Name="Details" BindingContext="{Binding SelectedBook}" x:DataType="vm:LibraryBookViewModel">
-				<VerticalStackLayout Spacing="8">
-					<!-- Cover -->
-					<Border Style="{StaticResource CoverFrame}">
-						<Image Source="{Binding CoverImageUrl}" WidthRequest="200" HeightRequest="300"/>
-					</Border>
-					<!-- Content -->
-					<Label Text="{Binding Title}" Style="{StaticResource CardTitle}" />
-					<Label Text="{Binding AuthorAndYear}" Style="{StaticResource SecondaryText}"/>
-					<Border Style="{Binding StatusBadgeStyle}">
-						<Label Text="{Binding Status}" Style="{Binding StatusBadgeTextStyle}"/>
-					</Border>
-					<Label Text="{Binding PageProgress}" Style="{StaticResource SecondaryText}"/>
-					<ProgressBar Progress="{Binding ProgressBarProgress}"/>
-					<!-- Tappable stars - Rating -->
-					<CollectionView ItemsSource="{Binding RatingStarsTappable}">
-						<!-- Item layout -->
-						<CollectionView.ItemsLayout>
-							<LinearItemsLayout Orientation="Horizontal" />
-						</CollectionView.ItemsLayout>
-						<!-- Items - stars -->
-						<CollectionView.ItemTemplate>
-							<DataTemplate x:DataType="{x:Null}">
-								<Label Text="{Binding Value}" Style="{StaticResource StarText}">
-									<Label.GestureRecognizers>
-										<TapGestureRecognizer CommandParameter="{Binding Key}" 
-										Command="{Binding Source={x:Reference Details}, Path=BindingContext.SetRatingCommand}" />
-									</Label.GestureRecognizers>
-								</Label>
-							</DataTemplate>
-						</CollectionView.ItemTemplate>
-					</CollectionView>
-					<Border MaximumHeightRequest="100" HeightRequest="100"
-							Style="{StaticResource InputBox}">
-						<Editor Text="{Binding Review}"
-								Placeholder="Write your review..." 
-								MaxLength="100"
-								MaximumHeightRequest="100"/>
-					</Border>
-				</VerticalStackLayout>
-			</ScrollView>
+			<Grid RowDefinitions="auto, *" RowSpacing="8">
+				<!-- Closing button need in adnroids since the detail panel will cover the whole page -->
+				<Button Grid.Row="0" Text="X Close" HorizontalOptions="End" Command="{Binding ClearSelectedBookCommand}"/>
+				
+				<!-- Book details-->
+				<ScrollView Grid.Row="1" x:Name="Details" BindingContext="{Binding SelectedBook}" x:DataType="vm:LibraryBookViewModel">
+					<VerticalStackLayout Spacing="8">
+						<!-- Cover -->
+						<Border Style="{StaticResource CoverFrame}">
+							<Image Source="{Binding CoverImageUrl}" WidthRequest="200" HeightRequest="300"/>
+						</Border>
+						<!-- Content -->
+						<Label Text="{Binding Title}" Style="{StaticResource CardTitle}" />
+						<Label Text="{Binding AuthorAndYear}" Style="{StaticResource SecondaryText}"/>
+						<Border Style="{Binding StatusBadgeStyle}">
+							<Label Text="{Binding Status}" Style="{Binding StatusBadgeTextStyle}"/>
+						</Border>
+						<Label Text="{Binding PageProgress}" Style="{StaticResource SecondaryText}"/>
+						<ProgressBar Progress="{Binding ProgressBarProgress}"/>
+
+						<!-- Extra just to test the page status tags cause they will change once the currentpage changes -->
+						<Label Text="Current page" Style="{StaticResource SecondaryText}"/>
+						<Border Style="{StaticResource InputBox}">
+							<Entry Text="{Binding CurrentPage, Mode=TwoWay}" Keyboard="Numeric"/>
+						</Border>
+
+						<!-- Tappable stars - Rating -->
+						<CollectionView ItemsSource="{Binding RatingStarsTappable}">
+							<!-- Item layout -->
+							<CollectionView.ItemsLayout>
+								<LinearItemsLayout Orientation="Horizontal" />
+							</CollectionView.ItemsLayout>
+							<!-- Items - stars -->
+							<CollectionView.ItemTemplate>
+								<DataTemplate x:DataType="{x:Null}">
+									<Label Text="{Binding Value}" Style="{StaticResource StarText}">
+										<Label.GestureRecognizers>
+											<TapGestureRecognizer CommandParameter="{Binding Key}" 
+											Command="{Binding Source={x:Reference Details}, Path=BindingContext.SetRatingCommand}" />
+										</Label.GestureRecognizers>
+									</Label>
+								</DataTemplate>
+							</CollectionView.ItemTemplate>
+						</CollectionView>
+						<Border MaximumHeightRequest="100" HeightRequest="100"
+								Style="{StaticResource InputBox}">
+							<Editor Text="{Binding Review}"
+									Placeholder="Write your review..." 
+									MaxLength="100"
+									MaximumHeightRequest="100"/>
+						</Border>
+					</VerticalStackLayout>
+				</ScrollView>
+			</Grid>
 		</Border>
 	</Grid>
 </ContentPage>
