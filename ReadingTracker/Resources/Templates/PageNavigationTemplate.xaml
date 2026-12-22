@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ReadingTracker.Resources.Templates.PageNavigationTemplate">
+
+	<!-- Only Data template for sidebar menu bar where i can jump from pages -->
+	<DataTemplate x:Key="Menu">
+		<Border Margin="12, 3" Padding="14, 12" StrokeThickness="0" HorizontalOptions="Center"
+				WidthRequest="170" StrokeShape="RoundRectangle 12" BackgroundColor="Transparent">
+			<!-- Background colour trigger applies when the page is clicked -->
+			<Border.Triggers>
+				<DataTrigger TargetType="Border" Binding="{Binding IsChecked}" Value="True">
+					<Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource ActiveSidebarItemBgLight}, Dark={StaticResource ActiveSidebarItemBgDark}}"/>
+				</DataTrigger>
+			</Border.Triggers>
+			<!-- Image + Text-->
+			<Grid ColumnDefinitions="auto,*" ColumnSpacing="12">
+				<Image Grid.Column="0" Source="{Binding FlyoutIcon}" WidthRequest="24" HeightRequest="24"/>
+				<Label Grid.Column="1" Text="{Binding Title}" FontSize="15" VerticalOptions="Center"
+					   TextColor="{AppThemeBinding Light={StaticResource SidebarTextLight}, Dark={StaticResource SidebarTextDark}}">
+					<!-- Trigger if the IsClicked is active then the colour will change -->
+					<Label.Triggers>
+						<DataTrigger TargetType="Label" Binding="{Binding IsChecked}" Value="True">
+							<Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource ActiveSidebarItemTextLight}, Dark={StaticResource ActiveSidebarItemTextDark}}"/>
+						</DataTrigger>
+					</Label.Triggers>
+				</Label>
+			</Grid>
+		</Border>
+	</DataTemplate>
+</ResourceDictionary>
