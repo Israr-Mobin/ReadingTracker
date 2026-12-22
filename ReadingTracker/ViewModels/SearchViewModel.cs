@@ -135,7 +135,7 @@ public class SearchViewModel : INotifyPropertyChanged
 			IsBusy = true;
 			ErrorMessage = "";
 
-			BookSearchResponse bookSearchResponse = await _openLibraryService.SearchBooksAsync(SearchText);
+			BookSearchResponse? bookSearchResponse = await _openLibraryService.SearchBooksAsync(SearchText);
 			
 			if (bookSearchResponse != null)
 			{
@@ -159,10 +159,14 @@ public class SearchViewModel : INotifyPropertyChanged
 	// Adding to my library
 	public async Task OnAddToLibrary()
 	{
-		if (SelectedBook == null) return;
+		Book? book = SelectedBook;// Remeber the book
+		if (book == null) return;
 
-		StatusMessage = "Loading..."; 
-		bool added = await _myLibraryService.AddAsync(SelectedBook);
-		StatusMessage = added ? "Added to library!" : "That book is already in your library.";
+		StatusMessage = "Downloading..."; 
+		bool added = await _myLibraryService.AddAsync(book);
+
+		// The user might switch books so message should only go to same book
+		if (SelectedBook == book)
+			StatusMessage = added ? "Added to library!" : "That book is already in your library.";
 	}
 }
