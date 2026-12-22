@@ -16,10 +16,10 @@ public partial class StatisticsPage : ContentPage
 	}
 
 	// Refreshing all the data when the page appears
-	protected override void OnAppearing()
+	protected override async void OnAppearing()
 	{
 		base.OnAppearing();
-		_viewModel.Refresh();
+		await _viewModel.RefreshAsync(); // Refresh data
 		ProgressBarView.Invalidate(); // redraw the progress ring
 	}
 }
