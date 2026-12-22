@@ -21,7 +21,7 @@
 						   Style="{StaticResource CardTitle}"/>
 					<Label Text="{Binding AuthorsStringVersion}" MaxLines="2" LineBreakMode="TailTruncation"
 						   Style="{StaticResource SecondaryText}"/>
-					<Label Text="{Binding FirstPublishYear, StringFormat='Published: {0}'}" MaxLines="2"
+					<Label Text="{Binding FirstPublishYear, StringFormat='Published: {0}', TargetNullValue='Publication year unknown'}" MaxLines="2"
 						   LineBreakMode="TailTruncation" Style="{StaticResource SecondaryText}"/>
 					<Label Text="{Binding EditionCount, StringFormat='Editions: {0}'}"
 						   Style="{StaticResource SecondaryText}"/>
