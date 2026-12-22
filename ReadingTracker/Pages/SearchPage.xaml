@@ -4,9 +4,8 @@
 			 xmlns:vm="clr-namespace:ReadingTracker.ViewModels"
 			 xmlns:models="clr-namespace:ReadingTracker.Models.APIModels"
 			 x:Class="ReadingTracker.Pages.SearchPage"
-			 x:DataType="vm:SearchViewModel"
-             Title="SearchPage">
-	<Grid ColumnDefinitions="*,auto" ColumnSpacing="12">
+			 x:DataType="vm:SearchViewModel">
+	<Grid ColumnDefinitions="*,auto" ColumnSpacing="12" Padding="12">
 		<!-- Main Search -->
 		<Grid Grid.Column="0" RowDefinitions="auto,auto,auto,auto,*" RowSpacing="8">
 			<!-- Clear selected book -->
@@ -15,13 +14,22 @@
 			</Grid.GestureRecognizers>
 
 			<!-- Search box -->
+			<!-- Enter runs added now entering will work hopefully -->
+			<!-- ReturnType will change how the enter key should look according to devices -->
+			<!-- Earliar on in the breif it mentions limits applied to openlibrary but this is working fine so yeah -->
 			<Border Grid.Row="0" Style="{StaticResource InputBox}">
-				<Entry Text="{Binding SearchText}" Placeholder="Enter book title..." />
+				<Grid ColumnDefinitions="auto,*" ColumnSpacing="8">
+					<Image Grid.Column="0" Source="search_box_icon.png" Aspect="AspectFit"
+						   WidthRequest="20" HeightRequest="20" />
+					<Entry Grid.Column="1" Text="{Binding SearchText}" Placeholder="Enter book title..."
+						   ReturnType="Search" ReturnCommand="{Binding SearchCommand}"/>
+				</Grid>
 			</Border>
 			<!-- Search button -->
 			<Button Grid.Row="1" Text="Search" Command="{Binding SearchCommand}" />
 			<!-- Activity indicator -->
-			<ActivityIndicator Grid.Row="2" IsRunning="{Binding IsBusy}" IsEnabled="{Binding IsBusy}" />
+			<ActivityIndicator Grid.Row="2" IsRunning="{Binding IsBusy}" IsEnabled="{Binding IsBusy}"
+							   Color="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}"/>
 			<!-- Error message -->
 			<Label Grid.Row="3" Text="{Binding ErrorMessage}" 
 				   Style="{StaticResource SecondaryText}" TextColor="Red" />
@@ -32,29 +40,34 @@
 		</Grid>
 
 		<!-- Book Detail panel -->
-		<Border Grid.Column="1" WidthRequest="300" StrokeShape="Rectangle"
+		<Border Grid.Column="1" x:Name="DetailsPanel" WidthRequest="300" StrokeShape="Rectangle"
 				IsVisible="{Binding IsBookSelected}" Style="{StaticResource Card}">
-			<ScrollView BindingContext="{Binding SelectedBook}" x:DataType="models:Book">
-				<VerticalStackLayout Spacing="8">
-					<!-- Cover -->
-					<Border Style="{StaticResource CoverFrame}">
-						<Image Source="{Binding CoverImageUrl}" WidthRequest="200" HeightRequest="300"/>
-					</Border>
-					<!-- Content -->
-					<Label Text="{Binding Title}" MaxLines="2" LineBreakMode="TailTruncation"
-						   Style="{StaticResource CardTitle}"/>
-					<Label Text="{Binding AuthorsStringVersion}" MaxLines="2" LineBreakMode="TailTruncation"
-						   Style="{StaticResource SecondaryText}"/>
-					<Label Text="{Binding FirstPublishYear, StringFormat='Published: {0}'}" MaxLines="2"
-						   LineBreakMode="TailTruncation" Style="{StaticResource SecondaryText}"/>
-					<Label Text="{Binding EditionCount, StringFormat='Editions: {0}'}"
-						   Style="{StaticResource SecondaryText}"/>
-					<Button Text="Add to Library" Command="{Binding AddToLibraryCommand, 
-						Source={RelativeSource AncestorType={x:Type vm:SearchViewModel}}, x:DataType=vm:SearchViewModel}" />
-					<Label Text="{Binding StatusMessage, Source={RelativeSource AncestorType={x:Type vm:SearchViewModel}}, x:DataType=vm:SearchViewModel}"
-						   Style="{StaticResource SecondaryText}"/>
-				</VerticalStackLayout>
-			</ScrollView>
+			<Grid RowDefinitions="auto,*" RowSpacing="8">
+				<!-- Cancel button -->
+				<Button Grid.Row="0" Text="X Close" HorizontalOptions="End" Command="{Binding ClearSelectedBookCommand}"/>
+				<!-- Book detail -->
+				<ScrollView Grid.Row="1" BindingContext="{Binding SelectedBook}" x:DataType="models:Book">
+					<VerticalStackLayout Spacing="8">
+						<!-- Cover -->
+						<Border Style="{StaticResource CoverFrame}">
+							<Image Source="{Binding CoverImageUrl}" WidthRequest="200" HeightRequest="300"/>
+						</Border>
+						<!-- Content -->
+						<Label Text="{Binding Title}" MaxLines="2" LineBreakMode="TailTruncation"
+								   Style="{StaticResource CardTitle}"/>
+						<Label Text="{Binding AuthorsStringVersion}" MaxLines="2" LineBreakMode="TailTruncation"
+								   Style="{StaticResource SecondaryText}"/>
+						<Label Text="{Binding FirstPublishYear, StringFormat='Published: {0}'}" MaxLines="2"
+								   LineBreakMode="TailTruncation" Style="{StaticResource SecondaryText}"/>
+						<Label Text="{Binding EditionCount, StringFormat='Editions: {0}'}"
+								   Style="{StaticResource SecondaryText}"/>
+						<Button Text="Add to Library" Command="{Binding AddToLibraryCommand, 
+								Source={RelativeSource AncestorType={x:Type vm:SearchViewModel}}, x:DataType=vm:SearchViewModel}" />
+						<Label Text="{Binding StatusMessage, Source={RelativeSource AncestorType={x:Type vm:SearchViewModel}}, x:DataType=vm:SearchViewModel}"
+								   Style="{StaticResource SecondaryText}"/>
+					</VerticalStackLayout>
+				</ScrollView>
+			</Grid>
 		</Border>
 	</Grid>
 </ContentPage>
