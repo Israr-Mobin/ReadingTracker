@@ -64,6 +64,8 @@ public class LibraryBookViewModel : INotifyPropertyChanged
 		{
 			if (value < 0 || value > PageCount) return;
 			_book.CurrentPage = value;
+			// ?? means if it _book.DateCompleted is not null other wise DateTIme.Now
+			_book.DateCompleted = _book.Status == "Completed" ? _book.DateCompleted ?? DateTime.Now : null;
 			OnPropertyChanged(nameof(CurrentPage));
 			OnPropertyChanged(nameof(Status));
 			OnPropertyChanged(nameof(StatusBadgeStyle));
