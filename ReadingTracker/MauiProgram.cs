@@ -6,6 +6,7 @@ using ReadingTracker.Services.SettingService;
 using ReadingTracker.ViewModels;
 using ReadingTracker.ViewModels.LibraryViewModels;
 using ReadingTracker.ViewModels.SettingsViewModels;
+using System.Net;
 
 namespace ReadingTracker
 {
@@ -26,8 +27,14 @@ namespace ReadingTracker
 			builder.Logging.AddDebug();
 #endif
 			// DI (Dependency injection)
-			// API Services
-			builder.Services.AddSingleton<HttpClient>(); // HttpClient just one for all
+			// API Services // HttpClient just one for all
+			builder.Services.AddSingleton( _ =>
+			{
+				var client = new HttpClient();
+				client.DefaultRequestHeaders.UserAgent.ParseAdd("ReadingTracker/1.0 (mydailytasker.app@gmail.com)"); // Regestered app so proivde 3 reqeuests per second
+				return client;
+			});
+
 			builder.Services.AddSingleton<OpenLibraryService>(); // Reading API library
 			// Services
 			builder.Services.AddSingleton<MyLibraryService>(); // MyLibrary where i have my books both search and library can interact with 
