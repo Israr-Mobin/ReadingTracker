@@ -8,9 +8,9 @@
 	FlyoutBehavior="{OnPlatform WinUI=Locked, Default=Disabled}"
 	Shell.TabBarIsVisible="{OnPlatform WinUI=False, Default=True}"
 	FlyoutWidth="240"
+	Shell.ItemTemplate="{StaticResource Menu}"
 	FlyoutBackgroundColor="{AppThemeBinding Light={StaticResource SidebarBgLight}, Dark={StaticResource SidebarBgDark}}">
 	
-
 	<!-- App Header -->
 	<Shell.FlyoutHeader>
 		<Label Text="Reading Tracker" 
