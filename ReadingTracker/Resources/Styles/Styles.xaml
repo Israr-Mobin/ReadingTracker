@@ -29,21 +29,22 @@
 	<!-- Base text will be inherited by all other texts -->
 	<Style x:Key="BodyText" TargetType="Label">
 		<Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource PrimaryTextLight}, Dark={StaticResource PrimaryTextDark}}"/>
+		<Setter Property="FontFamily" Value="OpenSansRegular"/>
 		<Setter Property="FontSize" Value="14"/> <!-- 14 looks the best -->
 	</Style>
 	<!-- App title -->
 	<Style x:Key="AppTitle" TargetType="Label">
 		<Setter Property="TextColor" Value="White"/>
-		<Setter Property="FontFamily" Value="OpenSansSemiBold"/>
+		<Setter Property="FontFamily" Value="OpenSansSemibold"/>
 		<Setter Property="FontSize" Value="22"/>
 		<Setter Property="FontAttributes" Value="Bold"/>
 		<Setter Property="Margin" Value="20,28,20,20"/>
 	</Style>
-	<!-- Page titles style -->
+	<!-- Page titles style I am not using it since appshell title is enough -->
 	<Style x:Key="PageTitle" TargetType="Label" BasedOn="{StaticResource BodyText}">
 		<Setter Property="FontSize" Value="30"/>
 		<Setter Property="FontAttributes" Value="Bold"/>
-		<Setter Property="FontFamily" Value="OpenSansSemiBold"/>
+		<Setter Property="FontFamily" Value="OpenSansSemibold"/>
 	</Style>
     <!-- Book titles or section headings -->
 	<Style x:Key="CardTitle" TargetType="Label" BasedOn="{StaticResource BodyText}">
