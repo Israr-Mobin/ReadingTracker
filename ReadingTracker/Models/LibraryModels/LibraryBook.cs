@@ -1,5 +1,6 @@
 ﻿
 using Microsoft.Maui.Controls.PlatformConfiguration.iOSSpecific;
+using ReadingTracker.Services.LibraryServices;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -27,7 +28,7 @@ public class LibraryBook
 	}
 	public int? CoverId { get; set; }
 	[JsonIgnore] // Computer property so saving to json this property will not be saved since its no need
-	public string CoverImageUrl => CoverId.HasValue ? $"https://covers.openlibrary.org/b/id/{CoverId}-M.jpg" : "no_book_cover.jpg";
+	public string CoverImageUrl => CoverCache.GetSourceOfImage(CoverId) ?? "no_book_cover.jpg"; // If left is null use right short form i like it
 	[JsonIgnore] // Computed properties are ignored when saving since they depend on other properties
 	public string Status
 	{
@@ -58,13 +59,5 @@ public class LibraryBook
 
 	// Date added & DateCompleted
 	public DateTime DateAdded { get; set; }
-	[JsonIgnore]
-	public DateTime? DateCompleted
-	{
-		get
-		{
-			if (Status == "Completed") return DateTime.UtcNow;
-			else return null;
-		}
-	}
+	public DateTime? DateCompleted { get; set; }
 }
