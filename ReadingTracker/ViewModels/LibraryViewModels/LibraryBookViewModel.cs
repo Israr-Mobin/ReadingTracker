@@ -20,9 +20,43 @@ public class LibraryBookViewModel : INotifyPropertyChanged
 	public List<string> Authors => _book.Authors; // We need first element ill need it for AuthorAZ 
 	public string AuthorAndYear => _book.AuthorAndYear;
 	public string CoverImageUrl => _book.CoverImageUrl;
-	public int PageCount => _book.PageCount;
+	public int PageCount
+	{
+		get => _book.PageCount;
+		set
+		{
+			if (value < 0 || value == _book.PageCount) return;
+			_book.PageCount = value;
+			OnPropertyChanged(nameof(PageCount));
+			OnPropertyChanged(nameof(PageProgress));
+			OnPropertyChanged(nameof(ProgressBarProgress));
+		}
+	}
+	// Changes happens through UI
+	public int CurrentPage
+	{
+		get => _book.CurrentPage;
+		set
+		{
+			if (value < 0 || value > PageCount || value == _book.CurrentPage) return;
+			_book.CurrentPage = value;
+			_book.Status = _book.StatusFromPage();
+			NotifyReadingChanged();
+		}
+	}
+	public string Status
+	{
+		get => _book.Status;
+		set
+		{
+			// Changes now user can assign as well
+			if (value == null || value == _book.Status) return;
+			_book.Status = value;
+			if (value == "Completed" && PageCount > 0) _book.CurrentPage = PageCount;
+			NotifyReadingChanged();
+		}
+	}
 	// Computed, when CurrentPage or Rating change
-	public string Status => _book.Status;
 	public Style? StatusBadgeStyle
 	{
 		get
@@ -56,24 +90,6 @@ public class LibraryBookViewModel : INotifyPropertyChanged
 	public string PageProgress => _book.PageProgress;
 	public double ProgressBarProgress => _book.ProgressBarProgress;
 	public string RatingStars => _book.RatingStars;
-	// Changes happens through UI
-	public int CurrentPage
-	{
-		get => _book.CurrentPage;
-		set
-		{
-			if (value < 0 || value > PageCount) return;
-			_book.CurrentPage = value;
-			// ?? means if it _book.DateCompleted is not null other wise DateTIme.Now
-			_book.DateCompleted = _book.Status == "Completed" ? _book.DateCompleted ?? DateTime.Now : null;
-			OnPropertyChanged(nameof(CurrentPage));
-			OnPropertyChanged(nameof(Status));
-			OnPropertyChanged(nameof(StatusBadgeStyle));
-			OnPropertyChanged(nameof(StatusBadgeTextStyle));
-			OnPropertyChanged(nameof(PageProgress));
-			OnPropertyChanged(nameof(ProgressBarProgress));
-		}
-	}
 	public int? Rating
 	{
 		get => _book.Rating;
@@ -135,5 +151,16 @@ public class LibraryBookViewModel : INotifyPropertyChanged
 	private void SetRating(int stars)
 	{
 		Rating = Rating == stars ? null : stars;
+	}
+	private void NotifyReadingChanged()
+	{
+		// ?? means if it _book.DateCompleted is not null other wise DateTIme.Now
+		_book.DateCompleted = _book.Status == "Completed" ? _book.DateCompleted ?? DateTime.Now : null;
+		OnPropertyChanged(nameof(CurrentPage));
+		OnPropertyChanged(nameof(Status));
+		OnPropertyChanged(nameof(StatusBadgeStyle));
+		OnPropertyChanged(nameof(StatusBadgeTextStyle));
+		OnPropertyChanged(nameof(PageProgress));
+		OnPropertyChanged(nameof(ProgressBarProgress));
 	}
 }
