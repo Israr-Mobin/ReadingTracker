@@ -17,6 +17,7 @@ public class MyLibraryService
 	private Task? _loadTask;
 	public ObservableCollection<LibraryBookViewModel> Books { get; } = new();
 	private readonly HttpClient _httpClient;
+	private readonly SemaphoreSlim _saveLock = new(1, 1);// This is a lock in case 2 saves write to library.json at the same time
 
 	// Cosntructor need it for CoverCache since it takes the http
 	public MyLibraryService(HttpClient httpClient)
@@ -62,12 +63,15 @@ public class MyLibraryService
 			FirstPublishYear = book.FirstPublishYear,
 			CoverId = book.CoverId,
 			PageCount = book.PagesCount ?? 0,
-			DateAdded = DateTime.UtcNow
+			DateAdded = DateTime.UtcNow,
+			Status = "Want to Read" // Default status
 		};
 
 		AddWrapper(libraryBook);
 		await SaveAsync();
-		await CoverCache.SaveAsync(_httpClient, libraryBook.CoverId); // Downloading the image
+		// Downloading the image in the background if i put async it send the statusmessage of added late which is risky
+		// Cause i was able to switch to another book detail panel and then the message arrived 
+		_ = CoverCache.SaveAsync(_httpClient, libraryBook.CoverId);
 		return true;
 	}
 	
@@ -82,7 +86,15 @@ public class MyLibraryService
 	public async Task SaveAsync()
 	{
 		await LoadAsync(); // Its protective measures if save clicked before load heppend than empty json can be saved
-		string json = JsonSerializer.Serialize(Books.Select(lbvm => lbvm.Book).ToList());
-		await File.WriteAllTextAsync(_path, json);
+		await _saveLock.WaitAsync();// wait for any save already running to finish
+		try
+		{
+			string json = JsonSerializer.Serialize(Books.Select(lbvm => lbvm.Book).ToList());
+			await File.WriteAllTextAsync(_path, json);
+		}
+		finally
+		{
+			_saveLock.Release();
+		}
 	}
 }
