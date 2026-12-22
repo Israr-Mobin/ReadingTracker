@@ -111,8 +111,11 @@ public class StatisticsViewModel : INotifyPropertyChanged
 		PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
 	}
 	// Stats page maker - texts + graphs are configure here
-	public void Refresh()
+	public async Task RefreshAsync()
 	{
+		// Load data if the library page hasnt already
+		await _myLibraryService.LoadAsync();
+
 		// Books completed
 		var completed = _myLibraryService.Books
 			.Where(book => book.Status == "Completed" && book.DateCompleted!.Value.Year == Year) // Completed and cirrent year one
