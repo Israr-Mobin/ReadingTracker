@@ -5,23 +5,27 @@
 			 xmlns:controls="clr-namespace:ReadingTracker.Controls.SettingControls"
 			 xmlns:vm="clr-namespace:ReadingTracker.ViewModels.SettingsViewModels"
              x:Class="ReadingTracker.Pages.SettingsPage"
-			 x:DataType="vm:SettingsViewModel" 
-             Title="SettingsPage">
+			 x:DataType="vm:SettingsViewModel">
 
-	<VerticalStackLayout>
-		
-		<CollectionView ItemsSource="{Binding SettingRows}">
+	<Grid RowDefinitions="auto,*" MaximumWidthRequest="800" RowSpacing="12" Padding="12">
+
+		<CollectionView Grid.Row="0" ItemsSource="{Binding SettingRows}">
+			<!-- Lauout adding speces to they are apart -->
+			<CollectionView.ItemsLayout>
+				<LinearItemsLayout Orientation="Vertical" ItemSpacing="8"/>
+			</CollectionView.ItemsLayout>
+			<!-- All the setting options that i have -->
 			<CollectionView.ItemTemplate>
 				<DataTemplate x:DataType="vm:SettingsRowViewModel">
 					<controls:SettingsRow 
-						Title="{Binding Title}" 
-						Description="{Binding Description}"
-						SelectionOptions="{Binding Options}"
-						SelectedOption="{Binding SelectedOption}"/>
+					Title="{Binding Title}" 
+					Description="{Binding Description}"
+					SelectionOptions="{Binding Options}"
+					SelectedOption="{Binding SelectedOption}"/>
 				</DataTemplate>
 			</CollectionView.ItemTemplate>
 		</CollectionView>
 
-	</VerticalStackLayout>
+	</Grid>
 	
 </ContentPage>
