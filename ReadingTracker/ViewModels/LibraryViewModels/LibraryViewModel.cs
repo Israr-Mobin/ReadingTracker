@@ -31,6 +31,10 @@ public class LibraryViewModel : INotifyPropertyChanged
 			OnPropertyChanged(nameof(DisplayedBooks));
 		}
 	}
+	// Loading the books will call the Applyview each time a new book loads so like 50 books will be 50 times so ill add this guard
+	// Check out the Loadasync method its applied there and the collectionchanged event of books
+	private bool _isLoading;
+	private bool _hasLoaded;
 	// Selected book the current book
 	private DateTime _lastSelectedBookTime; // Protective measure for seelction on boy apply without this time check the book would get unselected on selection
 	private LibraryBookViewModel? _selectedBook;
@@ -63,7 +67,11 @@ public class LibraryViewModel : INotifyPropertyChanged
 	public double CoverHeight => CoverWidth * 1.5;
 	// Library layout - computed properties
 	public bool IsGrid => _appSettingsService.Layout == LibraryLayout.Grid;
-	public ItemsLayout BooksCurrentLayout => IsGrid ? new GridItemsLayout(4, ItemsLayoutOrientation.Vertical) : new LinearItemsLayout(ItemsLayoutOrientation.Vertical);
+	public ItemsLayout BooksCurrentLayout => IsGrid 
+		? new GridItemsLayout(DeviceInfo.Idiom == DeviceIdiom.Phone ? 2 : 4, ItemsLayoutOrientation.Vertical) 
+			{ HorizontalItemSpacing = 4, VerticalItemSpacing = 4}
+		: new LinearItemsLayout(ItemsLayoutOrientation.Vertical) 
+			{ ItemSpacing = 4};
 	public string BooksCurrentTemplateString => IsGrid ? "GridTemplate" : "ListTemplate";
 	// Sort order
 	private SortOrder _currentSort;
@@ -72,6 +80,7 @@ public class LibraryViewModel : INotifyPropertyChanged
 		get => _currentSort;
 		set
 		{
+			if (_currentSort == value) return;
 			_currentSort = value;
 			OnPropertyChanged(nameof(CurrentSort));
 			ApplyView();
@@ -96,6 +105,7 @@ public class LibraryViewModel : INotifyPropertyChanged
 		get => _selectedStatus;
 		set
 		{
+			if (_selectedStatus == value) return; // Protection otherwise this gonna and applyview is kinda heavy
 			_selectedStatus = value;
 			OnPropertyChanged(nameof(SelectedStatus));
 			ApplyView();
@@ -124,9 +134,9 @@ public class LibraryViewModel : INotifyPropertyChanged
 		// Current sort
 		CurrentSort = _appSettingsService.Sort; // Initial choice from settings preferences
 												// Call ApplySortToView when the Books List changes
-		
+
 		// When we change the collection we should call the sorts + search + status check
-		Books.CollectionChanged += (s, e) => ApplyView();
+		Books.CollectionChanged += (s, e) => { if (!_isLoading) ApplyView(); }; // wont be called when i am loading the books
 
 		// Clicking on status tag run this 
 		StatusFilterCommand = new Command<string>((status) => SelectedStatus = status);
@@ -140,8 +150,14 @@ public class LibraryViewModel : INotifyPropertyChanged
 	// Loading & Saving Books from json 
 	public async Task LoadAsync()
 	{
-		await _myLibraryService.LoadAsync();
+		if (_hasLoaded) return; // apply view wont happen through load
+
+		_isLoading = true;
+		try { await _myLibraryService.LoadAsync(); }
+		finally { _isLoading = false; } // THis is the only way i found to make this work otherwise the isLoading gonna happen stright
+		
 		ApplyView();
+		_hasLoaded = true;
 	}
 	public Task SaveAsync() => _myLibraryService.SaveAsync();
 	// Loading settings preferences
@@ -150,6 +166,9 @@ public class LibraryViewModel : INotifyPropertyChanged
 		// Refresh CoverWidth and Height
 		OnPropertyChanged(nameof(CoverWidth));
 		OnPropertyChanged(nameof(CoverHeight));
+
+		// Refresh sort if gets changed in settings page
+		CurrentSort = _appSettingsService.Sort;
 	}
 	// Apply view - library search, status labels, sort all of it is done with this 
 	public void ApplyView()
@@ -191,8 +210,8 @@ public class LibraryViewModel : INotifyPropertyChanged
 		var cmp = StringComparison.CurrentCultureIgnoreCase;
 		if (book.Title.StartsWith(searchText, cmp)) return 1;
 		else if (book.Authors.Any(author => author.StartsWith(searchText, cmp))) return 2;
-		else if (book.Title.Contains(searchText)) return 3;
-		else if (book.Authors.Any(author => author.Contains(searchText))) return 4;
+		else if (book.Title.Contains(searchText, cmp)) return 3;
+		else if (book.Authors.Any(author => author.Contains(searchText, cmp))) return 4;
 		else return 0;
 	}
 }
