@@ -10,25 +10,26 @@
 	x:RelativeSource which is unnecessory since all types are in SettingsRow 
 	except the model but that is specified in Picker which needs the type -->
 
-	<Grid ColumnDefinitions="auto,*,auto">
-		<!-- Icon -->
-		<Border Grid.Column="0">
-			<Image Source="{Binding SelectedOption.Icon, Source={x:Reference root}}"
-				   WidthRequest="100"
-				   HeightRequest="100"/>
-		</Border>
-		
-		<!-- Title + Description -->
-		<VerticalStackLayout Grid.Column="1">
-			<Label Text="{Binding Title, Source={x:Reference root}}" />
-			<Label Text="{Binding Description, Source={x:Reference root}}" />
-		</VerticalStackLayout>
+	<Border Style="{StaticResource Card}">
+		<Grid ColumnDefinitions="auto,*,auto" ColumnSpacing="12">
+			<!-- Icon -->
+			<Image Grid.Column="0" Source="{Binding SelectedOption.Icon, Source={x:Reference root}}"
+					WidthRequest="32" HeightRequest="32" VerticalOptions="Center"/>
 
-		<!-- Selection options -->
-		<Picker Grid.Column="2" 
-				ItemsSource="{Binding SelectionOptions, Source={x:Reference root}}"
-				ItemDisplayBinding="{Binding Text, x:DataType=models:SettingOption}"
-				SelectedItem="{Binding SelectedOption, Source={x:Reference root}, Mode=TwoWay}"/>
-	</Grid>
+			<!-- Title + Description -->
+			<VerticalStackLayout Grid.Column="1" Spacing="8" VerticalOptions="Center">
+				<Label Text="{Binding Title, Source={x:Reference root}}" Style="{StaticResource CardTitle}"/>
+				<Label Text="{Binding Description, Source={x:Reference root}}" Style="{StaticResource SecondaryText}"/>
+			</VerticalStackLayout>
+
+			<!-- Selection options -->
+			<Border Grid.Column="2" VerticalOptions="Center" Style="{StaticResource InputBox}">
+				<Picker WidthRequest="130" ItemsSource="{Binding SelectionOptions, Source={x:Reference root}}"
+						ItemDisplayBinding="{Binding Text, x:DataType=models:SettingOption}"
+						SelectedItem="{Binding SelectedOption, Source={x:Reference root}, Mode=TwoWay}"/>
+			</Border>
+		</Grid>
+	</Border>
+	
 
 </ContentView>
