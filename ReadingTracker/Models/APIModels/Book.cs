@@ -14,7 +14,7 @@ public class Book
 	public string Title { get; set; } = "";
 	[JsonPropertyName("author_name")]
 	public List<string> Authors { get; set; } = new();
-	public string AuthorsStringVersion => string.Join(", ", Authors);
+	public string AuthorsStringVersion => Authors.Count > 0 ? string.Join(", ", Authors) : "Unknown author";
 	[JsonPropertyName("first_publish_year")]
 	public int? FirstPublishYear { get; set; }
 	[JsonPropertyName("cover_i")]
