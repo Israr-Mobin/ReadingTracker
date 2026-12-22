@@ -47,10 +47,13 @@
 		<TargetPlatformMinVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</TargetPlatformMinVersion>
 	</PropertyGroup>
 
+	
 	<ItemGroup>
 		<!-- App Icon -->
-
+		<MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#135858" />
+		
 		<!-- Splash Screen -->
+		<MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#135858" BaseSize="128, 128" />
 
 		<!-- Images -->
 		<MauiImage Include="Resources\Images\**" />
@@ -69,8 +72,6 @@
 
 	<ItemGroup>
 	  <Folder Include="Models\SearchModels\" />
-	  <Folder Include="Resources\AppIcon\" />
-	  <Folder Include="Resources\Splash\" />
 	</ItemGroup>
 
 	<ItemGroup>
@@ -113,3 +114,4 @@
 	</ItemGroup>
 
 </Project>
+ 
