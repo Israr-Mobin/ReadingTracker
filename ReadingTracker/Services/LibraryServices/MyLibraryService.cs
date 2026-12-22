@@ -14,16 +14,27 @@ public class MyLibraryService
 	// VARIABLES
 	// Properties + Fields
 	private readonly string _path = Path.Combine(FileSystem.Current.AppDataDirectory, "mylibrary.json");
-	private bool _isLoaded;
+	private Task? _loadTask;
 	public ObservableCollection<LibraryBookViewModel> Books { get; } = new();
+	private readonly HttpClient _httpClient;
+
+	// Cosntructor need it for CoverCache since it takes the http
+	public MyLibraryService(HttpClient httpClient)
+	{
+		_httpClient = httpClient;
+	}
 
 	// METHODS
-	// Load from json
-	public async Task LoadAsync()
+	// Single point of access to all Readload async
+	public Task LoadAsync()
 	{
-		if (_isLoaded) return;
-		_isLoaded = true;
-
+		if (_loadTask == null)
+			_loadTask = ReadBooksAsync();
+		return _loadTask;
+	}
+	// Read books from json
+	private async Task ReadBooksAsync()
+	{
 		if (!File.Exists(_path)) return;
 
 		string json = await File.ReadAllTextAsync(_path);
@@ -56,6 +67,7 @@ public class MyLibraryService
 
 		AddWrapper(libraryBook);
 		await SaveAsync();
+		await CoverCache.SaveAsync(_httpClient, libraryBook.CoverId); // Downloading the image
 		return true;
 	}
 	
@@ -69,6 +81,7 @@ public class MyLibraryService
 	// Save to json file
 	public async Task SaveAsync()
 	{
+		await LoadAsync(); // Its protective measures if save clicked before load heppend than empty json can be saved
 		string json = JsonSerializer.Serialize(Books.Select(lbvm => lbvm.Book).ToList());
 		await File.WriteAllTextAsync(_path, json);
 	}
