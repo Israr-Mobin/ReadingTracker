@@ -30,8 +30,12 @@ public partial class LibraryPage : ContentPage
 		base.OnAppearing();
 		_viewModel.RefreshSettings();
 		// Layout change through settings heppens or not we call to update regardless
-		BooksCollection.ItemTemplate = (DataTemplate)Application.Current?.Resources[_viewModel.BooksCurrentTemplateString];
-		BooksCollection.ItemsLayout = _viewModel.BooksCurrentLayout;
+		var template = (DataTemplate)Application.Current?.Resources[_viewModel.BooksCurrentTemplateString];
+		if (BooksCollection.ItemTemplate != template) // Only loads if the user changes it
+		{
+			BooksCollection = BooksViewBuilder.Rebuild(BooksCollection, template, _viewModel.BooksCurrentLayout, "DisplayedBooks");
+		}
+		
 		// Initial picker value 
 		SortPicker.SelectedItem = SettingOptions.Sort.FirstOrDefault(option => Equals(option.Value, _viewModel.CurrentSort)); 
 		await _viewModel.LoadAsync(); // Load books
@@ -40,5 +44,22 @@ public partial class LibraryPage : ContentPage
 	{
 		base.OnDisappearing();
 		await _viewModel.SaveAsync();
+	}
+
+	// Page layout size applying it through the static class 
+	protected override void OnSizeAllocated(double width, double height)
+	{
+		base.OnSizeAllocated(width, height);
+		DetailsPanelLayout.Apply(DetailsPanel, width);
+	}
+	// Android back button functionality
+	protected override bool OnBackButtonPressed()
+	{
+		if (_viewModel.IsBookSelected)
+		{
+			_viewModel.ClearSelectedBookCommand.Execute(null);
+			return true;
+		}
+		return base.OnBackButtonPressed();
 	}
 }
