@@ -76,14 +76,19 @@ public class SearchViewModel : INotifyPropertyChanged
 			if (value != null) _lastSelectedBookTime = DateTime.UtcNow;
 			OnPropertyChanged(nameof(SelectedBook));
 			OnPropertyChanged(nameof(IsBookSelected));
-			StatusMessage = "";
+			StatusMessage = ""; // Clear message
 		}
 	}
 	// Calculated property 
 	public bool IsBookSelected => SelectedBook != null;
 	// settings layout - computed properties
 	public bool IsGrid => _appSettingsService.Layout == LibraryLayout.Grid;
-	public ItemsLayout BooksCurrentLayout => IsGrid ? new GridItemsLayout(4, ItemsLayoutOrientation.Vertical) : new LinearItemsLayout(ItemsLayoutOrientation.Vertical);
+	// On Andrioud its gonna be 2 spans each book so only 2 books per line while in pc/others its gonna 4 books in line
+	public ItemsLayout BooksCurrentLayout => IsGrid
+		? new GridItemsLayout(DeviceInfo.Idiom == DeviceIdiom.Phone ? 2 : 4, ItemsLayoutOrientation.Vertical)
+		{ HorizontalItemSpacing = 8, VerticalItemSpacing = 8 }
+		: new LinearItemsLayout(ItemsLayoutOrientation.Vertical)
+		{ ItemSpacing = 8 };
 	public string BooksCurrentTemplateString => IsGrid ? "SearchGridTemplate" : "SearchListTemplate";
 	// Commands
 	public Command SearchCommand { get; }
@@ -120,16 +125,13 @@ public class SearchViewModel : INotifyPropertyChanged
 	// Search books method runned by searchcommand
 	public async Task SearchBooksAsync()
 	{
-		Debug.WriteLine("SearchBooksAsync running");
 		if (string.IsNullOrWhiteSpace(SearchText))
 		{
 			ErrorMessage = "Please insert valid search text!";
 			return;
 		}
-		Debug.WriteLine("SearchBooksAsync after text");
 		try
 		{
-			Debug.WriteLine("SearchBooksAsync inside try");
 			IsBusy = true;
 			ErrorMessage = "";
 
@@ -159,7 +161,8 @@ public class SearchViewModel : INotifyPropertyChanged
 	{
 		if (SelectedBook == null) return;
 
+		StatusMessage = "Loading..."; 
 		bool added = await _myLibraryService.AddAsync(SelectedBook);
-		StatusMessage = added ? "Added to library!": "That book is already in your library.";
+		StatusMessage = added ? "Added to library!" : "That book is already in your library.";
 	}
 }
