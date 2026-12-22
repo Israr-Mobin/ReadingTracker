@@ -45,6 +45,24 @@ namespace ReadingTracker
 			builder.Services.AddTransient<SettingsPage>();
 			builder.Services.AddTransient<StatisticsPage>();
 
+			// Picker follows the windows/yourmachine chosen theme so this overrides it and follow theme from AppTheme
+			// Docs -> https://learn.microsoft.com/en-us/dotnet/maui/user-interface/handlers/customize?view=net-maui-10.0
+			// Have to read them honestly remeber zero syntax
+#if WINDOWS
+Microsoft.Maui.Handlers.PickerHandler.Mapper.AppendToMapping("PickerTheme", (handler, view) =>
+{
+	var combo = handler.PlatformView;
+
+	void ApplyTheme() => combo.RequestedTheme =
+		Microsoft.Maui.Controls.Application.Current?.RequestedTheme == AppTheme.Dark
+			? Microsoft.UI.Xaml.ElementTheme.Dark
+			: Microsoft.UI.Xaml.ElementTheme.Light;
+
+	combo.Loaded += (s, e) => ApplyTheme();
+	combo.DropDownOpened += (s, e) => ApplyTheme();
+});
+#endif
+
 			return builder.Build();
 		}
 	}
