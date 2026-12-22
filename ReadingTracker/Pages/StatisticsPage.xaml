@@ -5,61 +5,57 @@
 			 xmlns:vm="clr-namespace:ReadingTracker.ViewModels"
 			 xmlns:models="clr-namespace:ReadingTracker.Models.StatisticsModels"
              x:Class="ReadingTracker.Pages.StatisticsPage"
-			 x:DataType="vm:StatisticsViewModel"
-             Title="Statistics">
+			 x:DataType="vm:StatisticsViewModel">
 	
 	<ScrollView>
-		<VerticalStackLayout>
+		<VerticalStackLayout Spacing="12" Padding="12" MaximumWidthRequest="800">
 			<!-- ProgressBar -->
-			<Border>
+			<Border Style="{StaticResource Card}">
 				<Grid ColumnDefinitions="*,*">
-					<GraphicsView Grid.Column="0"
-								  x:Name="ProgressBarView"
-								  Drawable="{Binding ProgressBar}"/>
-					<Label Grid.Column="0"
-						   Text="{Binding ProgressBarProgress, StringFormat='{0}%'}"/>
+					<GraphicsView Grid.Column="0" x:Name="ProgressBarView" WidthRequest="120"
+								  HeightRequest="120" Drawable="{Binding ProgressBar}"/>
+					<Label Grid.Column="0" Text="{Binding ProgressBarProgress, StringFormat='{0:F0}%'}"
+						   HorizontalOptions="Center" VerticalOptions="Center" Style="{StaticResource StatValue}"/>
 					
-					<VerticalStackLayout Grid.Column="1">
-						<Label Text="{Binding Year, StringFormat='{0} reading challenges'}" />
-						<Label Text="{Binding CompletedText}" />
-						<Label Text="{Binding GoalText}" />
+					<VerticalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">
+						<Label Text="{Binding Year, StringFormat='{0} reading challenges'}" Style="{StaticResource SecondaryText}"/>
+						<Label Text="{Binding CompletedText}" Style="{StaticResource StatValue}"/>
+						<Label Text="{Binding GoalText}" Style="{StaticResource SecondaryText}"/>
 					</VerticalStackLayout>
 				</Grid>
 			</Border>
 
 			<!-- Rating + Top author -->
-			<Grid ColumnDefinitions="*,*">
-				<Border Grid.Column="0">
-					<VerticalStackLayout>
-						<Label Text="Average rating" />
-						<Label Text="{Binding AverageRatingText, StringFormat='{0} ★'}" />
+			<Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+				<Border Grid.Column="0" Style="{StaticResource Card}">
+					<VerticalStackLayout Spacing="4">
+						<Label Text="Average rating" Style="{StaticResource SecondaryText}" />
+						<Label Text="{Binding AverageRatingText, StringFormat='{0} ★'}"
+							   Style="{StaticResource StarText}"/>
 					</VerticalStackLayout>
 				</Border>
-				<Border Grid.Column="1">
+				<Border Grid.Column="1" Style="{StaticResource Card}">
 					<VerticalStackLayout>
-						<Label Text="Top author" 
-							   Style="{StaticResource SecondaryText}"/>
-						<Label Text="{Binding TopAuthorText}" />
+						<Label Text="Top author" Style="{StaticResource SecondaryText}"/>
+						<Label Text="{Binding TopAuthorText}" Style="{StaticResource StatValue}" />
 					</VerticalStackLayout>
 				</Border>
 			</Grid>
 			
 			<!-- Bar chart -->
 			<Border Style="{StaticResource Card}">
-				<VerticalStackLayout>
-					<Label Text="Books completed per month" />
+				<VerticalStackLayout Spacing="12">
+					<Label Text="Books completed per month" Style="{StaticResource CardTitle}" />
+					
 					<Grid ColumnDefinitions="*,*,*,*,*,*,*,*,*,*,*,*"
-						  x:Name="BarChartGrid"
-						  BindableLayout.ItemsSource="{Binding BarChartItems}">
+						  x:Name="BarChartGrid" BindableLayout.ItemsSource="{Binding BarChartItems}">
 						<BindableLayout.ItemTemplate>
 							<DataTemplate x:DataType="models:BarChartItem">
-								<Grid Grid.Column="{Binding ColumnIndex}"
-									  RowDefinitions="*,auto">
-									<BoxView Grid.Row="0" 
-											 Style="{StaticResource ChartBar}"
-											 HeightRequest="{Binding BarHeight}"/>
-									<Label Grid.Row="1" 
-										   Text="{Binding Month}" />
+								<Grid Grid.Column="{Binding ColumnIndex}" RowDefinitions="*,auto">
+									<BoxView Grid.Row="0" HeightRequest="{Binding BarHeight}"
+											 Style="{StaticResource ChartBar}"/>
+									<Label Grid.Row="1" Text="{Binding Month}" LineBreakMode="NoWrap" 
+										   HorizontalOptions="Center" Style="{StaticResource SecondaryText}"/>
 								</Grid>
 							</DataTemplate>
 						</BindableLayout.ItemTemplate>
