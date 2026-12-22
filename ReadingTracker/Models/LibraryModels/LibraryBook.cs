@@ -29,15 +29,12 @@ public class LibraryBook
 	public int? CoverId { get; set; }
 	[JsonIgnore] // Computer property so saving to json this property will not be saved since its no need
 	public string CoverImageUrl => CoverCache.GetSourceOfImage(CoverId) ?? "no_book_cover.jpg"; // If left is null use right short form i like it
-	[JsonIgnore] // Computed properties are ignored when saving since they depend on other properties
-	public string Status
+	public string Status { get; set; } = "";
+	public string StatusFromPage() 
 	{
-		get
-		{
-			if (PageCount > 0 && CurrentPage >= PageCount) return "Completed";
-			else if (CurrentPage >= 1) return "Currently Reading";
-			else return "Want to Read";
-		}
+		if (PageCount > 0 && CurrentPage >= PageCount) return "Completed";
+		else if (CurrentPage >= 1) return "Currently Reading";
+		else return "Want to Read";
 	}
 	public int PageCount { get; set; }
 	public int CurrentPage { get; set; }
