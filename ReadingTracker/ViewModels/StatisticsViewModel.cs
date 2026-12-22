@@ -118,7 +118,7 @@ public class StatisticsViewModel : INotifyPropertyChanged
 
 		// Books completed
 		var completed = _myLibraryService.Books
-			.Where(book => book.Status == "Completed" && book.DateCompleted!.Value.Year == Year) // Completed and cirrent year one
+			.Where(book => book.Status == "Completed" && book.DateCompleted?.Year == Year) // Completed and cirrent year one
 			.ToList();
 
 		// Goal and porgress ring
