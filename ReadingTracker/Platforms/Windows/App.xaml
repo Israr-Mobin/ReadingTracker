@@ -5,4 +5,13 @@
     xmlns:maui="using:Microsoft.Maui"
     xmlns:local="using:ReadingTracker.WinUI">
 
+	<!-- Removing Windows created outlines for elements like button, picker, borders -->
+	<!-- It is setting their border thickness to 0 -->
+	<!-- Docs  https://learn.microsoft.com/en-us/dotnet/maui/user-interface/handlers/customize?view=net-maui-10.0 -->
+	<maui:MauiWinUIApplication.Resources>
+		<Thickness x:Key="TextControlBorderThemeThickness">0</Thickness>
+		<Thickness x:Key="TextControlBorderThemeThicknessFocused">0</Thickness>
+		<Thickness x:Key="ComboBoxBorderThemeThickness">0</Thickness>
+	</maui:MauiWinUIApplication.Resources>
+
 </maui:MauiWinUIApplication>
