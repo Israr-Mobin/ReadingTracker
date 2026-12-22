@@ -9,7 +9,7 @@ namespace ReadingTracker.Services.LibraryServices;
 public static class CoverCache
 {
 	// Method to get the saved cover/image url
-	private static string? PathFor(int? coverId) => Path.Combine(FileSystem.AppDataDirectory, "covers", $"cover_{coverId}.jpg");
+	private static string? PathFor(int? coverId) => Path.Combine(FileSystem.AppDataDirectory, "book_covers", $"cover_{coverId}.jpg");
 	private static string? UrlFor(int? coverId) => $"https://covers.openlibrary.org/b/id/{coverId}-L.jpg";
 
 	// Get image if exist otherwise give the url to the image
@@ -29,7 +29,7 @@ public static class CoverCache
 
 		try
 		{
-			Directory.CreateDirectory(Path.Combine(FileSystem.AppDataDirectory, "covers")); // Makes it if doesnt exit otherwise just do nothing
+			Directory.CreateDirectory(Path.Combine(FileSystem.AppDataDirectory, "book_covers")); // Makes it if doesnt exit otherwise just do nothing
 			byte[] bytes = await httpClient.GetByteArrayAsync(UrlFor(coverId));
 			await File.WriteAllBytesAsync(PathFor(coverId), bytes);
 		}
