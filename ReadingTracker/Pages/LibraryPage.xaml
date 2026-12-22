@@ -166,11 +166,30 @@
 						</Border>
 						<Label Text="{Binding PageProgress}" Style="{StaticResource SecondaryText}"/>
 						<ProgressBar Progress="{Binding ProgressBarProgress}"/>
+						
+						<!-- Pick status by user - requirnments needs it -->
+						<Label Text="Status" Style="{StaticResource SecondaryText}"/>
+						<Border Style="{StaticResource InputBox}">
+							<Picker SelectedItem="{Binding Status, Mode=TwoWay}">
+								<Picker.ItemsSource>
+									<x:Array Type="{x:Type x:String}">
+										<x:String>Want to Read</x:String>
+										<x:String>Currently Reading</x:String>
+										<x:String>Completed</x:String>
+									</x:Array>
+								</Picker.ItemsSource>
+							</Picker>
+						</Border>
 
 						<!-- Extra just to test the page status tags cause they will change once the currentpage changes -->
 						<Label Text="Current page" Style="{StaticResource SecondaryText}"/>
 						<Border Style="{StaticResource InputBox}">
 							<Entry Text="{Binding CurrentPage, Mode=TwoWay}" Keyboard="Numeric"/>
+						</Border>
+						<!-- Total pages -->
+						<Label Text="Total page" Style="{StaticResource SecondaryText}"/>
+						<Border Style="{StaticResource InputBox}">
+							<Entry Text="{Binding PageCount, Mode=TwoWay}" Keyboard="Numeric"/>
 						</Border>
 
 						<!-- Tappable stars - Rating -->
