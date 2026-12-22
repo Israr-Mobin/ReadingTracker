@@ -20,6 +20,9 @@ public class ProgressBarDrawable : IDrawable
 		
 		canvas.DrawEllipse(x, y, size, size);
 
+		// Empty ring is not drawn
+		if (Progress <= 0) return;
+
 		// Foreground arc (progress)
 		canvas.StrokeColor = FillColor;
 		
