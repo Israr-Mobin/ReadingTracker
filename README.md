@@ -26,7 +26,9 @@ Book date comes from [Open Library](https://openlibrary.org).
 - Average rating and top author for books completed this year
 - Monthly chart of books completed this year
 
-### Settings          | Options                                                          | Default option |
+### Settings          
+| Setting             | Options                                                          | Default option |
+|---|---|---|
 | App theme           | Light, Dark, System                                              | System         |
 | Book cover          | Small, Medium, Large                                             | Medium         |
 | Library view        | List, Grid                                                       | List           |
@@ -48,6 +50,7 @@ Book date comes from [Open Library](https://openlibrary.org).
 
 ## Target Platforms
 | Platform     | Minimum version |
+|---|---|
 | Android      | 5.0             |
 | Windows      | 10              |
 | IOS          | 15.0            |
@@ -83,7 +86,8 @@ dotnet build -t:Run -f net10.0-windows10.0
 ```
 
 ## Project Structure
-| Folder        | Contents
+| Folder        | Contents                                                                   |
+|---|---|
 | `Pages/`      | Search, Library, Statistics and Settings Screen                            |
 | `ViewModels/` | Presentation logic                                                         |
 | `Models/`     | API, library, settings and statistics models                               |
@@ -95,6 +99,7 @@ dotnet build -t:Run -f net10.0-windows10.0
 ## Data Storage
 Your library, reviews and settings are stored on your device. Searches and cover downloads are requested from Open Library.
 | Data                  | Location                             |
+|---|---|
 | Library               | `mylibrary.json` in app data folder  |
 | Searches results      | `cached_searches` in app data folder |
 | Covers of added books | `book_covers` in app data folder     |
